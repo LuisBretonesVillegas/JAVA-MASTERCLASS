@@ -8,6 +8,23 @@ Prioridad: **Alta** = imprescindible (se parece a algo que ya ha caído) · **Me
 
 ---
 
+## Ejercicios extra por práctica de IP2027
+Para reforzar cada sesión con el libro. ✔ = ya resuelto en `exercisesLiang/`.
+Si un número no coincide con tu edición, búscalo por el título.
+
+| Sesión | Qué se practica | Ejercicios de Liang |
+|---|---|---|
+| [01](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion01.md) | tipos, operadores, `Math` | 2.6 Sum the digits in an integer · 2.14 Health application: BMI · 4.1 Geometry: area of a pentagon |
+| [02](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion02.md) | condicionales | 3.1 Algebra: solve quadratic equations · 3.4 Random month · 3.5 Find future dates |
+| [03](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion03.md) | bucles, menú | 5.14 Compute the greatest common divisor · 5.18 Display four patterns using loops · rehaz cualquiera de los anteriores dentro de un menú `do-while` |
+| [04](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion04.md) | arrays 1D | 7.3 ✔ · 7.9 ✔ · 7.10 ✔ · 7.12 ✔ · 7.15 ✔ · 7.19 ✔ · 7.31 ✔ · 7.11 Statistics: compute deviation (media y desviación, como `Estadistica`) |
+| [05](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion05.md) | matrices | 8.1 ✔ · 8.2 Average the major diagonal · 8.5 Add two matrices · 8.6 Multiply two matrices |
+| [06](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion06.md) | métodos estáticos | **cap. 6**: 6.2 Sum the digits · 6.3 Palindrome integer · 6.5 Sort three numbers · 6.18 Check password (lo mismo que `Password` de la S07, con métodos) · **8.10** Largest row and column y **8.13** Locate the smallest element (mínimos y máximos por fila, como `TablaDecision`) · 7.11 hecho con métodos (`Estadistica`) |
+| [07](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion07.md) | librerías y primeras clases | 9.1 ✔ · 9.2 ✔ · 9.4 ✔ (`Random` con semilla, como `Dado`) · 9.7 ✔ · 10.1 ✔ · 9.6 Stopwatch (`currentTimeMillis`, como `Sistema`) · 10.3 MyInteger (wrappers) · repaso de la sección 4.4 del libro (`String` y `Character`) |
+| [08](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion08.md) | `Object`, `Comparable`, composición, herencia | **10.9 The Course class** (array dentro de una clase, como `Agenda`) · **11.2** Person/Student/Employee (jerarquía, como las citas v3) · 11.1 Triangle · **13.1** Triangle abstracta · **13.5 / 13.6** Comparable (como `CitaMedica.compareTo`) |
+
+---
+
 ## Bloque A: ejercicio 1 del examen (arrays y matrices)
 
 ### Capítulo 7: Single-Dimensional Arrays

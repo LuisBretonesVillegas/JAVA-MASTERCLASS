@@ -78,3 +78,6 @@ public class CitaTelemedicina extends CitaMedica { /* + plataforma; conectarse 5
 - Visibilidad: `+` public, `-` private, `#` protected, `~` paquete.
 - Relaciones: herencia `<|--` (es-un), realización de interfaz `<|..`, **composición** rombo relleno (`Agenda *-- CitaMedica`, 1 a 1..*), asociación con multiplicidad (`1`, `0..1`, `0..*`, `1..*`), dependencia `..>` (usa).
 - PlantUML en Eclipse: *Help › Eclipse Marketplace* › PlantUML; vista *Window › Show View › PlantUML*; exportar a `diagramas/sesion08/*.svg|png`.
+
+## Ejercicios extra (Liang)
+10.9 The Course class (array dentro de una clase, como `Agenda`), 11.1 Triangle, 11.2 Person/Student/Employee (jerarquía, como las citas v3), 13.1 Triangle abstracta y 13.5 / 13.6 Comparable (como `CitaMedica.compareTo`). Lista completa por sesión en la [selección de ejercicios del libro](../../../Notes/Seleccion_Ejercicios_Libro_Java.md).

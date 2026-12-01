@@ -65,3 +65,6 @@ Simulación: 1000 tiradas, `int[] frec = new int[6]; frec[d.lanzar() - 1]++;` y 
 
 ## Paso a Python
 Clase con `class`, constructor `__init__(self, ...)`, atributos en `self._atributo` (privado por convención). Equivalencias: `chr(codigo)`, `datetime.strptime(t, "%d/%m/%Y").date()`, `(hoy - nac).days`, `random.randint(1, caras)` (incluye ambos extremos). `StringVSStringBuffer` no se hace en Python.
+
+## Ejercicios extra (Liang)
+Ya resueltos: 9.1 Rectangle, 9.2 Stock, 9.4 Random con semilla, 9.7 Account, 10.1 Time. Nuevos: 9.6 Stopwatch (como `Sistema`) y 10.3 MyInteger (wrappers). Lista completa por sesión en la [selección de ejercicios del libro](../../../Notes/Seleccion_Ejercicios_Libro_Java.md).

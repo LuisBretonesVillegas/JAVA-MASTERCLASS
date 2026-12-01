@@ -67,3 +67,6 @@ Las rotaciones devuelven una matriz nueva; abrillantar y oscurecer son `void` po
 - `def calcular_media(datos):` sin tipos ni `static`; bloques por indentación.
 - Matriz = lista de listas, **cada fila creada por separado**: `for i in range(filas): m.append([0] * cols)` (no `[[0]*cols]*filas`, que comparte la fila).
 - Color ANSI sin salto: `print(..., end="")`, y `print()` al final de la fila.
+
+## Ejercicios extra (Liang)
+Capítulo 6: 6.2 Sum the digits, 6.3 Palindrome integer, 6.5 Sort three numbers, 6.18 Check password. Para TablaDecision, 8.10 Largest row and column y 8.13 Locate the smallest element. Rehaz 7.11 (Statistics) partido en métodos. Lista completa por sesión en la [selección de ejercicios del libro](../../../Notes/Seleccion_Ejercicios_Libro_Java.md).
