@@ -203,8 +203,8 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 /* ================= Modelo ================= */
 const PREP = "preparationIntroductionToProgramingExam/";
 const AREAS = [
-  {id:"examen",    name:"Examen",           desc:"El patrón de los exámenes de IP y las fichas de POO que caen y todavía no se han dado en clase."},
-  {id:"resumenes", name:"Resúmenes",        desc:"Contenidos y fórmulas de IP2027 (sesiones 01-05) y del curso de Udemy (secciones 05-09)."},
+  {id:"examen",    name:"Examen",           desc:"El patrón de los exámenes de IP y las fichas de POO que caen, con dónde se ven en clase."},
+  {id:"resumenes", name:"Resúmenes",        desc:"Teoría (temas 01-05) y prácticas (sesiones 01-08) de IP2027, y el resumen del curso de Udemy (secciones 05-09)."},
   {id:"udemy",     name:"Ejercicios Udemy", desc:"Enunciado y código de cada ejercicio de las secciones 05 a 09, filtrables por tipo."},
   {id:"liang",     name:"Ejercicios Liang", desc:"Enunciado y código de los ejercicios resueltos del libro de Liang, por capítulo y filtrables por prioridad y dificultad."},
   {id:"simulacros",name:"Simulacros",       desc:"Dos exámenes completos de práctica con el formato de la UAL, salida esperada y solución plegada."},
@@ -238,6 +238,8 @@ function place(path){
     const rel = path.slice(PREP.length);
     if (/ipCollegeClass\/Analisis/.test(rel)) return {area:"examen", sub:"Análisis", order:0};
     if (rel.includes("/contenidosPOOExamen/")) return {area:"examen", sub:"Fichas de POO", order: name==="README.md" ? 1 : 2 + parseInt(name)||9};
+    if (/ipCollegeClass\/teoria\//.test(rel)) return {area:"resumenes", sub:"IP2027 · Teoría", order:0};
+    if (/ipCollegeClass\/practicas\//.test(rel)) return {area:"resumenes", sub:"IP2027 · Prácticas", order:0.5};
     if (/ipCollegeClass\//.test(rel)) return {area:"resumenes", sub:"IP2027", order:0};
     if (/udemyCourse\//.test(rel)) return {area:"resumenes", sub:"Udemy", order:1};
     if (rel.startsWith("practiceExams/")) return {area:"simulacros", sub:"Exámenes de práctica", order:parseInt((name.match(/\d+/)||[9])[0])};
@@ -346,7 +348,9 @@ function renderHome(){
   const steps = [
     [find(/Analisis_Examenes/), "Qué cae siempre y cómo se reparten los 10 puntos."],
     [find(/contenidosPOOExamen\/README/), "Las seis fichas de POO, en orden de estudio."],
-    [find(/Resumen_IP2027/), "Arrays, matrices y el esqueleto de menú de clase."],
+    [find(/practicas\/Sesion03/), "Bucles y el esqueleto de menú que sale en todos los exámenes."],
+    [find(/practicas\/Sesion08/), "Citas médicas: clase, Comparable, composición y herencia. Lo más parecido al ejercicio 2."],
+    [find(/teoria\/Tema05/), "Teoría de clases y objetos, herencia, interfaces y excepciones."],
     [find(/Seleccion_Ejercicios/), "Los ejercicios del libro que más se parecen al examen."],
     [find(/Contenidos_Extra/), "Plan por fases, errores típicos y un simulacro de 2 horas."],
     [find(/Simulacro_01/), "Examen completo de práctica: arrays + biblioteca. 2 horas."],

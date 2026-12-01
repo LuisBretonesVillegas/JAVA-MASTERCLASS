@@ -1,16 +1,19 @@
-# Contenidos de POO de los exámenes que faltan en IP2027 (que va por la sesión 05)
+# Contenidos de POO del examen y dónde se ven en IP2027
 
-Todo lo de esta carpeta ha caído en el **ejercicio 2 (5 puntos)** de algún examen entre 23/24 y 25/26
-y todavía no se ha dado en clase. Orden recomendado de estudio:
+Todo lo de esta carpeta ha caído en el **ejercicio 2 (5 puntos)** de algún examen entre 23/24 y 25/26.
+IP2027 va por la **sesión 08** y el **tema 5**, así que casi todo ya se ha dado en clase; la columna «En IP2027» dice dónde.
+Orden recomendado de estudio:
 
-| # | Archivo | Exámenes donde cayó | Prioridad |
-|---|---|---|---|
-| 1 | [01_Clase_toString_equals.md](01_Clase_toString_equals.md) | todos | Alta |
-| 2 | [02_Comparable_compareTo.md](02_Comparable_compareTo.md) | todos | Alta |
-| 3 | [03_Parseo_split.md](03_Parseo_split.md) | 23/24 ord y extra, 25/26 ord y extra | Alta |
-| 4 | [04_Excepciones.md](04_Excepciones.md) | 25/26 ord y extra | Media (tendencia al alza) |
-| 5 | [05_Herencia_Composicion_Contenedores.md](05_Herencia_Composicion_Contenedores.md) | 24/25 (herencia), 25/26 (composición) | Media |
-| 6 | [06_Algoritmos_Arrays_Objetos.md](06_Algoritmos_Arrays_Objetos.md) | todos | Alta (suele valer 2-2,5 p) |
+| # | Archivo | Exámenes donde cayó | En IP2027 | Prioridad |
+|---|---|---|---|---|
+| 1 | [01_Clase_toString_equals.md](01_Clase_toString_equals.md) | todos | [Tema 5](../teoria/Tema05.md), [Sesión 08](../practicas/Sesion08.md) (`MiObjeto`, `CitaMedica`) | Alta |
+| 2 | [02_Comparable_compareTo.md](02_Comparable_compareTo.md) | todos | [Tema 5](../teoria/Tema05.md), [Sesión 08](../practicas/Sesion08.md) v1 (fecha y desempate por id) | Alta |
+| 3 | [03_Parseo_split.md](03_Parseo_split.md) | 23/24 ord y extra, 25/26 ord y extra | `split` en el [Tema 4](../teoria/Tema04.md); el parser completo aún no se ha practicado | Alta |
+| 4 | [04_Excepciones.md](04_Excepciones.md) | 25/26 ord y extra | teoría y resuelto 5 del [Tema 5](../teoria/Tema05.md); sin práctica todavía | Media (tendencia al alza) |
+| 5 | [05_Herencia_Composicion_Contenedores.md](05_Herencia_Composicion_Contenedores.md) | 24/25 (herencia), 25/26 (composición) | [Sesión 08](../practicas/Sesion08.md) v2 (composición) y v3 (herencia abstracta) | Media |
+| 6 | [06_Algoritmos_Arrays_Objetos.md](06_Algoritmos_Arrays_Objetos.md) | todos | búsqueda secuencial en la [Sesión 08](../practicas/Sesion08.md); ordenación y búsqueda binaria **aún no** | Alta (suele valer 2-2,5 p) |
+
+**Lo que falta por dar** (según los cursos 2025 y 2026): ordenación y búsqueda sobre arrays de objetos, excepciones propias en una práctica y el parser de texto con `split` + excepción. En años anteriores eran las sesiones 09 y 10.
 
 **Clases de ejemplo de años anteriores donde se ve todo esto en código:**
 - `IP/ip2026-estudiantes-main/.../tema05` (clases, herencia, excepciones) y `tema06` (búsqueda, ordenación genérica, `Fraccion`, `Complejo`).

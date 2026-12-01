@@ -2,9 +2,9 @@
 
 Complementa:
 - `../resumeOfContentAndFormulas/udemyCourse/Resumen_Secciones05-09.md`
-- `../resumeOfContentAndFormulas/ipCollegeClass/Resumen_IP2027_Sesiones01-05.md`
+- `../resumeOfContentAndFormulas/ipCollegeClass/teoria/` y `practicas/` (teoría de los temas 01-05 y prácticas de las sesiones 01-08 de IP2027)
 - `../resumeOfContentAndFormulas/ipCollegeClass/Analisis_Examenes_IP.md`
-- `../resumeOfContentAndFormulas/ipCollegeClass/contenidosPOOExamen/` (temas de POO que aún no se han dado)
+- `../resumeOfContentAndFormulas/ipCollegeClass/contenidosPOOExamen/` (temas de POO del examen y dónde se ven en IP2027)
 - `Seleccion_Ejercicios_Libro_Java.md` (ejercicios del libro de Liang)
 
 ---
@@ -12,10 +12,10 @@ Complementa:
 ## 1. Plan de estudio por fases
 | Fase | Qué hacer | Material |
 |---|---|---|
-| 1 | Menú + lectura validada de memoria, sin mirar | `Resumen_IP2027…` (esqueleto de menú) |
+| 1 | Menú + lectura validada de memoria, sin mirar | `practicas/Sesion03.md` (esqueleto de menú) |
 | 2 | Algoritmos 1D: invertir, máx/mín, duplicados, mezcla lineal, Fisher-Yates, binaria | libro, cap. 7 |
 | 3 | Matrices: traspuesta, triangulares, diagonales, rotar, suma de filas/columnas, 2 mejores | libro, cap. 8 |
-| 4 | Clase modelo + `toString`/`equals`/`compareTo` | `contenidosPOOExamen/01-02`, libro caps. 9, 11 y 13 |
+| 4 | Clase modelo + `toString`/`equals`/`compareTo` | `practicas/Sesion08.md` (citas v1-v3), `contenidosPOOExamen/01-02`, libro caps. 9, 11 y 13 |
 | 5 | Parser con `split` + excepción propia + contenedor + inserción | `contenidosPOOExamen/03-06`, libro cap. 12 |
 | 6 | Exámenes cronometrados (2 h) en papel, del más antiguo al más reciente | `../practiceExams/` |
 | 7 | Rehacer la práctica de la **sesión 10 de IP2027** cuando salga | la más parecida al examen |
