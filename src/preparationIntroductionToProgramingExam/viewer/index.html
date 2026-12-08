@@ -203,11 +203,12 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 /* ================= Modelo ================= */
 const PREP = "preparationIntroductionToProgramingExam/";
 const AREAS = [
+  {id:"teoria",    name:"Teoría",           desc:"Un resumen por cada tema de teoría de IP2027 (temas 01-06)."},
+  {id:"practicas", name:"Prácticas",        desc:"Un resumen por cada sesión de prácticas de IP2027 (sesiones 01-09), con firmas, fórmulas y patrones."},
   {id:"examen",    name:"Examen",           desc:"El patrón de los exámenes de IP y las fichas de POO que caen, con dónde se ven en clase."},
-  {id:"resumenes", name:"Resúmenes",        desc:"Teoría (temas 01-06) y prácticas (sesiones 01-09) de IP2027, y el resumen del curso de Udemy (secciones 05-09)."},
-  {id:"udemy",     name:"Ejercicios Udemy", desc:"Enunciado y código de cada ejercicio de las secciones 05 a 09, filtrables por tipo."},
-  {id:"liang",     name:"Ejercicios Liang", desc:"Enunciado y código de los ejercicios resueltos del libro de Liang, por capítulo y filtrables por prioridad y dificultad."},
   {id:"simulacros",name:"Simulacros",       desc:"Dos exámenes completos de práctica con el formato de la UAL, salida esperada y solución plegada."},
+  {id:"udemy",     name:"Extra Udemy",    desc:"Apoyo: resumen y ejercicios del curso Java Masterclass (secciones 05 a 09), filtrables por tipo."},
+  {id:"liang",     name:"Extra Liang",    desc:"Apoyo: ejercicios resueltos del libro de Liang, por capítulo y filtrables por prioridad y dificultad."},
   {id:"notas",     name:"Notas",            desc:"Ejercicios recomendados del libro de Liang, plan de estudio, errores típicos y simulacro."},
 ];
 const TYPES = {
@@ -238,10 +239,10 @@ function place(path){
     const rel = path.slice(PREP.length);
     if (/ipCollegeClass\/Analisis/.test(rel)) return {area:"examen", sub:"Análisis", order:0};
     if (rel.includes("/contenidosPOOExamen/")) return {area:"examen", sub:"Fichas de POO", order: name==="README.md" ? 1 : 2 + parseInt(name)||9};
-    if (/ipCollegeClass\/teoria\//.test(rel)) return {area:"resumenes", sub:"IP2027 Teoría", order:0};
-    if (/ipCollegeClass\/practicas\//.test(rel)) return {area:"resumenes", sub:"IP2027 Prácticas", order:0.5};
-    if (/ipCollegeClass\//.test(rel)) return {area:"resumenes", sub:"IP2027", order:0};
-    if (/udemyCourse\//.test(rel)) return {area:"resumenes", sub:"Udemy", order:1};
+    if (/ipCollegeClass\/teoria\//.test(rel)) return {area:"teoria", sub:"Temas", order:0};
+    if (/ipCollegeClass\/practicas\//.test(rel)) return {area:"practicas", sub:"Sesiones", order:0};
+    if (/ipCollegeClass\//.test(rel)) return {area:"examen", sub:"Otros", order:9};
+    if (/udemyCourse\//.test(rel)) return {area:"udemy", sub:"Resumen del curso", order:0};
     if (rel.startsWith("practiceExams/")) return {area:"simulacros", sub:"Exámenes de práctica", order:parseInt((name.match(/\d+/)||[9])[0])};
     if ((m = rel.match(/^exercisesLiang\/(?:section|chapter)(\d+)\//))){
       const c = m[1].padStart(2,"0"), ch = CHAPTER[c] || ["",null];
@@ -249,7 +250,7 @@ function place(path){
       return {area:"liang", sub:`Capítulo ${c}${ch[0]?" "+ch[0]:""}`, order:parseInt(c), type:ch[1], priority:priorityOf(rel), num: n ? parseInt(n[1])*1000+parseInt(n[2]) : 1e9, numLabel: n ? `${n[1]}.${n[2]}` : ""};
     }
     if (rel.startsWith("Notes/")) return {area:"notas", sub:"Estudio", order:/Seleccion/.test(name)?0:1};
-    return {area:"resumenes", sub:"Otros", order:5};
+    return {area:"notas", sub:"Otros", order:5};
   }
   if ((m = path.match(/^section(\d+)\//))){
     const s = m[1].padStart(2,"0"), sec = SECTION[s] || ["",null];
@@ -347,10 +348,10 @@ function renderHome(){
   const find = re => docs.find(d=>re.test(d.key));
   const steps = [
     [find(/Analisis_Examenes/), "Qué cae siempre y cómo se reparten los 10 puntos."],
-    [find(/contenidosPOOExamen\/README/), "Las seis fichas de POO, en orden de estudio."],
-    [find(/practicas\/Sesion03/), "Bucles y el esqueleto de menú que sale en todos los exámenes."],
-    [find(/practicas\/Sesion08/), "Citas médicas: clase, Comparable, composición y herencia. Lo más parecido al ejercicio 2."],
     [find(/teoria\/Tema05/), "Teoría de clases y objetos, herencia, interfaces y excepciones."],
+    [find(/practicas\/Sesion08/), "Citas médicas: clase, Comparable, composición y herencia. Lo más parecido al ejercicio 2."],
+    [find(/practicas\/Sesion03/), "Bucles y el esqueleto de menú que sale en todos los exámenes."],
+    [find(/contenidosPOOExamen\/README/), "Las seis fichas de POO, en orden de estudio."],
     [find(/Seleccion_Ejercicios/), "Los ejercicios del libro que más se parecen al examen."],
     [find(/Contenidos_Extra/), "Plan por fases, errores típicos y un simulacro de 2 horas."],
     [find(/Simulacro_01/), "Examen completo de práctica: arrays + biblioteca. 2 horas."],
@@ -361,7 +362,7 @@ function renderHome(){
     <div class="hero">
       <div class="kicker">Introducción a la Programación // UAL 2026-27</div>
       <h1>Apuntes IP</h1>
-      <p class="sub">Arrays, matrices y POO en Java</p>
+      <p class="sub">Teoría y prácticas de IP, con ejercicios extra de apoyo</p>
       <p>${window.EMBEDDED ? `Mis apuntes para el examen de IP: análisis de exámenes, resúmenes, fichas de POO, ejercicios y simulacros. Actualizado el ${new Date(window.EMBEDDED.built).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}.` : "Todo lo que escribo en el IDE, organizado por secciones. Se actualiza solo cada vez que guardo un archivo."}</p>
       <div class="btns">${sims.map((d,i)=>`<a class="btn ${i?"ghost":"solid"}" href="#/${d.key}">${esc(d.title.replace(/:.*/,""))} →</a>`).join("")}</div>
     </div>
@@ -370,7 +371,7 @@ function renderHome(){
     </div>
     <div class="block"><div class="eyebrow">Secciones</div>
       <div class="cards">${AREAS.map(a=>`<a class="card" href="#s/${a.id}">
-        <div class="kicker">${inArea(a.id).length} ${a.id==="udemy"||a.id==="liang"?"ejercicios":a.id==="simulacros"?"exámenes":"apuntes"}</div>
+        <div class="kicker">${inArea(a.id).length} ${a.id==="udemy"||a.id==="liang"?"ejercicios":a.id==="simulacros"?"exámenes":a.id==="teoria"?"temas":a.id==="practicas"?"sesiones":"apuntes"}</div>
         <h3>${a.name}</h3><p>${a.desc}</p><span class="go">Abrir →</span></a>`).join("")}</div>
     </div></div>`;
 }
@@ -393,7 +394,7 @@ function renderArea(id){
   let html = `<div class="page"><div class="kicker">Sección</div><h1 class="title-xl">${a.name}</h1><p class="intro">${a.desc}</p>${chips}`;
   let n = 0;
   for (const [sub, ds] of groupBy(list)){
-    const sp = splitSub(sub), unit = id==="udemy"||id==="liang" ? (ds.length===1?"ejercicio":"ejercicios") : (ds.length===1?"apunte":"apuntes");
+    const sp = splitSub(sub), unit = (id==="udemy"||id==="liang") && ds[0].type ? (ds.length===1?"ejercicio":"ejercicios") : (ds.length===1?"apunte":"apuntes");
     html += `<div class="block">${sp.kick?`<div class="subkick">${esc(sp.kick)}</div>`:""}<div class="subhead"><h2>${esc(sp.title)}</h2><span class="count">${ds.length} ${unit}</span></div><div class="list">` + ds.map(d=>`<a class="row" href="#/${d.key}">
       <span class="n">${String(++n).padStart(2,"0")}</span><b>${esc(d.title)}</b><span class="go">Leer →</span>
       ${d.desc?`<p>${esc(d.desc)}</p>`:""}${d.type?`<span class="tags"><span class="tag" style="${cv(d.type)}">${TYPES[d.type].label.toLowerCase()}</span>${levelTags(d)}${d.files.length>1?`<span class="tag" style="--c:var(--text-muted);--cl:var(--line)">${d.files.length} archivos</span>`:""}</span>`:""}

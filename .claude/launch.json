@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "visor-apuntes",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["src/preparationIntroductionToProgramingExam/viewer/server.py", "8765"],
+      "port": 8765
+    }
+  ]
+}
