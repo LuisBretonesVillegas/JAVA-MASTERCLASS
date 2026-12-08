@@ -1,6 +1,6 @@
 # Simulacro 2: convocatoria extraordinaria
 
-**Introducción a la Programación · Simulacro estilo UAL · Duración: 2 horas · Sin apuntes ni ordenador**
+**Introducción a la Programación, Simulacro estilo UAL, Duración: 2 horas, Sin apuntes ni ordenador**
 
 Sigue el esquema de siempre: **Ejercicio 1 (5 puntos): matrices** y **Ejercicio 2 (5 puntos): POO**.
 Está basado en los extraordinarios 24/25 (matriz de reales con `printf`, media por fila, las 2 mejores por columna) y
@@ -194,7 +194,7 @@ calcular la clasificación de una liga de fútbol a partir de los resultados de 
 | «final» `FuenteDeDatos` | `EQUIPOS: String[]`<br>`PARTIDOS: String[]` | |
 | `LigaApp` | | `main(args: String[]): void` |
 
-**Relaciones:** `Liga` ◆── 0..* `Equipo` (composición) · `PartidoParser` crea `Partido` y lanza `ResultadoInvalidoException` ·
+**Relaciones:** `Liga` ◆── 0..* `Equipo` (composición), `PartidoParser` crea `Partido` y lanza `ResultadoInvalidoException`,
 `LigaApp` usa `FuenteDeDatos`, `PartidoParser` y `Liga`.
 
 **1. (1 punto)** Implemente la clase **`Equipo`**: constructor (puntos y goles empiezan en 0), `getDiferencia()`

@@ -1,4 +1,4 @@
-# Sesión 04 · Arrays unidimensionales
+# Sesión 04 Arrays unidimensionales
 
 Leer, validar, recorrer y transformar arrays de una dimensión. Es la base del ejercicio 1 del examen. Teoría asociada: [Tema 2](../teoria/Tema02.md).
 

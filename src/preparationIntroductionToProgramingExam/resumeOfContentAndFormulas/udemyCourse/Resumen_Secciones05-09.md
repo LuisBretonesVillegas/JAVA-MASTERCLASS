@@ -69,8 +69,8 @@ do {
 | `Point` | sobrecarga de `distance()`: `√((x2-x1)² + (y2-y1)²)` |
 | `ComplexNumber` | objeto que se modifica a sí mismo (`add`, `subtract`) |
 | `exercise34` Floor / Carpet / Calculator | **composición**: un `Calculator` contiene un `Floor` y un `Carpet` |
-| `exercise36` Circle → Cylinder | **herencia**: `extends`, `super(radius)`; volumen = `área · altura` |
-| `exercise37` Rectangle → Cuboid | herencia: `super(width, length)`; volumen = `área · altura` |
+| `exercise36` Circle → Cylinder | **herencia**: `extends`, `super(radius)`; volumen = `área * altura` |
+| `exercise37` Rectangle → Cuboid | herencia: `super(width, length)`; volumen = `área * altura` |
 
 **Ideas clave**
 - Constructor con `this.atributo = parámetro`; si el valor no es válido, se guarda 0.

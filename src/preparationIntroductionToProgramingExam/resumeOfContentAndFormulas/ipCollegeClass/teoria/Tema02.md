@@ -1,10 +1,10 @@
-# Tema 2 · Introducción a los arrays
+# Tema 2 Introducción a los arrays
 
 Arrays unidimensionales y bidimensionales: declaración, creación, recorrido y referencias. Prácticas asociadas: [Sesión 04](../practicas/Sesion04.md) y [05](../practicas/Sesion05.md).
 
 ## Arrays unidimensionales
 - Colección **homogénea** (un solo tipo), **estática** (tamaño fijo al crearla) y de **acceso directo** por índice `0..length-1`.
-- Declarar: `int[] v;` · crear: `v = new int[10];` · las dos: `int[] v = new int[10];` · con valores: `int[] v = {4, 5, 9};`
+- Declarar: `int[] v;`, crear: `v = new int[10];`, las dos: `int[] v = new int[10];`, con valores: `int[] v = {4, 5, 9};`
 - Al crearlo se inicializa a `0`, `0.0`, `false`, `'\u0000'` o `null`.
 - `v.length` es un atributo (sin paréntesis). Salirse del rango lanza `ArrayIndexOutOfBoundsException`.
 - No se puede usar sin crearlo: `int[] v; v[0] = 1;` no compila.

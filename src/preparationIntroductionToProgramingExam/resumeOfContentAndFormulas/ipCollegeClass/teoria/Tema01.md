@@ -1,4 +1,4 @@
-# Tema 1 · Fundamentos de programación
+# Tema 1 Fundamentos de programación
 
 Algoritmos, tipos primitivos, variables, expresiones, entrada/salida y estructuras de control. Prácticas asociadas: [Sesión 01](../practicas/Sesion01.md), [02](../practicas/Sesion02.md) y [03](../practicas/Sesion03.md).
 

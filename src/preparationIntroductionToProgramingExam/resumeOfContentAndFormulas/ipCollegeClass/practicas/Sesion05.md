@@ -1,4 +1,4 @@
-# Sesión 05 · Arrays bidimensionales (matrices)
+# Sesión 05 Arrays bidimensionales (matrices)
 
 Operaciones con matrices, recorridos con dos bucles anidados y colores ANSI en consola. Teoría asociada: [Tema 2](../teoria/Tema02.md).
 

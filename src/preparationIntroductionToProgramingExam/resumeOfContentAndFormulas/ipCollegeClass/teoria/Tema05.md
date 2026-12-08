@@ -1,4 +1,4 @@
-# Tema 5 · Clases y objetos
+# Tema 5 Clases y objetos
 
 Principios de la POO, clases, constructores, métodos básicos (`toString`, `equals`, `compareTo`), paquetes y visibilidad, paso de objetos, composición, herencia, clases abstractas, interfaces y excepciones. Prácticas asociadas: [Sesión 07](../practicas/Sesion07.md), [08](../practicas/Sesion08.md) y [09](../practicas/Sesion09.md) (excepciones). Las fichas de [contenidosPOOExamen](../contenidosPOOExamen/README.md) lo aplican al formato del examen.
 

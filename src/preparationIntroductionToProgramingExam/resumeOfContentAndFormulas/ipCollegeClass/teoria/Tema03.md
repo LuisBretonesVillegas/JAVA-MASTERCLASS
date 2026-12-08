@@ -1,4 +1,4 @@
-# Tema 3 · Subprogramas (métodos)
+# Tema 3 Subprogramas (métodos)
 
 Definir e invocar métodos, paso de parámetros, ámbito, sobrecarga, recursión básica y refinamiento por pasos. Práctica asociada: [Sesión 06](../practicas/Sesion06.md).
 

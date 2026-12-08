@@ -1,11 +1,11 @@
-# Sesión 06 · Subprogramas: métodos estáticos
+# Sesión 06 Subprogramas: métodos estáticos
 
 Se rehacen Estadística (S04), Matrices y PixelArt (S05) **partidos en métodos estáticos**, y se añade TablaDecision. Después, cada ejercicio se pasa a funciones de Python. Teoría asociada: [Tema 3](../teoria/Tema03.md).
 
 Paquete `org.ip2027.sesion06` (Python: `src/main/python/org/ip2027/sesion06`, nombres en `snake_case`).
 
 ## Estadistica (mejorada)
-Menú: cargar aleatorios · cargar manual · visualizar · operaciones · salir. Datos aleatorios en `[-10.0, 10.0]` con **una cifra decimal**.
+Menú: cargar aleatorios, cargar manual, visualizar, operaciones, salir. Datos aleatorios en `[-10.0, 10.0]` con **una cifra decimal**.
 
 | Firma obligatoria | Qué hace |
 |---|---|

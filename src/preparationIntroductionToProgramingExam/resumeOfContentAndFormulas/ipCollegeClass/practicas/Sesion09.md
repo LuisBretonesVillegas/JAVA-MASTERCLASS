@@ -1,4 +1,4 @@
-# Sesión 09 · Ordenación, búsqueda y excepciones
+# Sesión 09 Ordenación, búsqueda y excepciones
 
 Validar entradas y datos con excepciones, los tres algoritmos de ordenación (inserción, burbuja, selección) y las búsquedas lineal y binaria, sobrecargados para `int[]`, `double[]` y `Comparable[]`, y ordenar las citas médicas de la sesión 08. Teoría asociada: [Tema 6](../teoria/Tema06.md) y las excepciones del [Tema 5](../teoria/Tema05.md). Junto con la sesión 08, es **el núcleo del ejercicio 2 del examen**.
 

@@ -1,6 +1,6 @@
 # Simulacro 1: convocatoria ordinaria
 
-**Introducción a la Programación · Simulacro estilo UAL · Duración: 2 horas · Sin apuntes ni ordenador**
+**Introducción a la Programación, Simulacro estilo UAL, Duración: 2 horas, Sin apuntes ni ordenador**
 
 Sigue el esquema de siempre: **Ejercicio 1 (5 puntos): arrays** y **Ejercicio 2 (5 puntos): POO**.
 Está basado en lo que ha caído en los ordinarios 23/24 (validar orden + mezcla lineal) y 25/26
@@ -201,7 +201,7 @@ los libros de una biblioteca.
 | «final» `FuenteDeDatos` | `DATOS: String[]` | |
 | `BibliotecaApp` | | `main(args: String[]): void` |
 
-**Relaciones:** `Estanteria` ◆── 0..* `Libro` (composición) · `LibroParser` crea `Libro` y lanza `FormatoLibroException` ·
+**Relaciones:** `Estanteria` ◆── 0..* `Libro` (composición), `LibroParser` crea `Libro` y lanza `FormatoLibroException`,
 `BibliotecaApp` usa `FuenteDeDatos`, `LibroParser` y `Estanteria`.
 
 **1. (1 punto)** Implemente la clase **`Libro`** con su constructor y los métodos `toString()` y `equals()`.

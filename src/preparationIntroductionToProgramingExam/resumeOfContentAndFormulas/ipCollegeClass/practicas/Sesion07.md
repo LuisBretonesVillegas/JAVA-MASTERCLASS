@@ -1,18 +1,18 @@
-# Sesión 07 · Biblioteca estándar e introducción a POO
+# Sesión 07 Biblioteca estándar e introducción a POO
 
 Primeras clases propias (atributos privados, constructor, métodos de instancia) completando plantillas, usando `System`, `Runtime`, `String`, `StringBuffer`, wrappers, `java.time` y `Random`. Teoría asociada: [Tema 4](../teoria/Tema04.md) y el inicio del [Tema 5](../teoria/Tema05.md).
 
 Paquete `org.ip2027.sesion07`. Cada clase del dominio tiene su `App` con el `main`.
 
-| Clase · App | Concepto POO | Librería |
+| Clase / App | Concepto POO | Librería |
 |---|---|---|
-| — · `Sistema` | solo `main`, uso estático | `System`, `Runtime` |
-| `Poema` · `StringsApp` | primera clase: atributo privado inmutable, consultores | `String` |
-| — · `StringVSStringBuffer` | medir rendimiento | `String` vs `StringBuffer`, `nanoTime` |
-| `BloqueCaracteres` · `EnvoltoriosApp` | array de objetos | `Integer`, `Double`, `Character`, Unicode |
-| `Persona` · `FechasApp` | atributo de tipo objeto (`LocalDate`) | `java.time` |
-| `Dado` · `SimulacionDadosApp` | **estado mutable**, varios objetos independientes | `Random` |
-| `Password` · `ValidadorPasswordApp` | métodos booleanos cohesivos | `Character.isXxx` |
+| — / `Sistema` | solo `main`, uso estático | `System`, `Runtime` |
+| `Poema` / `StringsApp` | primera clase: atributo privado inmutable, consultores | `String` |
+| — / `StringVSStringBuffer` | medir rendimiento | `String` vs `StringBuffer`, `nanoTime` |
+| `BloqueCaracteres` / `EnvoltoriosApp` | array de objetos | `Integer`, `Double`, `Character`, Unicode |
+| `Persona` / `FechasApp` | atributo de tipo objeto (`LocalDate`) | `java.time` |
+| `Dado` / `SimulacionDadosApp` | **estado mutable**, varios objetos independientes | `Random` |
+| `Password` / `ValidadorPasswordApp` | métodos booleanos cohesivos | `Character.isXxx` |
 
 ## Sistema
 `System.currentTimeMillis()`, `System.nanoTime()`, `System.getProperty("java.version" | "os.name" | "user.dir")`, `System.err.println(...)` (sale en rojo), `Runtime.getRuntime().availableProcessors()`, `totalMemory()` / `freeMemory()` (bytes → `/ (1024.0*1024)` para MB) y `System.exit(1)` al final.

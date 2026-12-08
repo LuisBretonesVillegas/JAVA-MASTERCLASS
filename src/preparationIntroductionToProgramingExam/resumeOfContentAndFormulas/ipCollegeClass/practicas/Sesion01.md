@@ -1,4 +1,4 @@
-# Sesión 01 · Tipos, operadores, E/S y Math
+# Sesión 01 Tipos, operadores, E/S y Math
 
 Primera práctica: estructura de un programa Java, lectura con `Scanner`, operadores aritméticos y la clase `Math`. Teoría asociada: [Tema 1](../teoria/Tema01.md).
 

@@ -1,4 +1,4 @@
-# Sesión 08 · Object, clases, herencia y composición
+# Sesión 08 Object, clases, herencia y composición
 
 La clase `Object` y sus métodos, y una agenda de citas médicas en tres versiones: clase con `Comparable` (v1), composición con array y baja lógica (v2) y herencia abstracta con polimorfismo (v3). Solo Java, con diagramas UML en PlantUML. Teoría asociada: [Tema 5](../teoria/Tema05.md). Es lo más parecido al **ejercicio 2 del examen**.
 
@@ -10,7 +10,7 @@ Menú que muestra `toString`, `equals`, `hashCode`, `getClass` e `instanceof`:
 - `MiObjeto(String descripcion)` sobrescribe con `@Override` `toString` (`MiObjeto [descripcion=...]`), `equals` (misma descripción) y `hashCode` (coherente con `equals`). `getClass()` → `org.ip2027.sesion08.MiObjeto`.
 - **Sobrescritura (override)**: misma firma que en la superclase, `@Override`. No confundir con **sobrecarga** (mismo nombre, distintos parámetros).
 
-## v1 · CitaMedica + Comparable
+## v1 CitaMedica + Comparable
 ```java
 public class CitaMedica implements Comparable<CitaMedica> {
     private static int contadorCitas = 0;       // de clase: genera los ids
@@ -39,7 +39,7 @@ public class CitaMedica implements Comparable<CitaMedica> {
 - `==` compara referencias; `equals` aplica la regla de la clase (aquí el id). Dos citas con los mismos datos pero creadas por separado **no** son iguales (ids distintos).
 - `DatosCitas.crearCitas()` (se da hecha) devuelve el array de prueba.
 
-## v2 · Agenda con array (composición) y baja lógica
+## v2 Agenda con array (composición) y baja lógica
 - `CitaMedica` añade `boolean activa = true` (`isActiva`, `setActiva`) y `toString` con `dd/MM/yyyy HH:mm`.
 - `DatosCitas.crearCitas(int cantidad)`: array **lleno**, profesionales/especialidades aleatorios, días 8-12 de febrero de 2027, horas 9-13, minutos 0 o 30.
 - `Agenda` tiene `private CitaMedica[] citas` creado en el constructor con `DatosCitas.crearCitas(cantidad)` (`cantidad > 0`). No se añaden ni se quitan citas.
@@ -56,7 +56,7 @@ public class CitaMedica implements Comparable<CitaMedica> {
 
 Baja lógica (soft delete): no se reorganiza el array, se conserva el historial y la baja es O(1); a cambio, al listar hay que distinguir activas e inactivas.
 
-## v3 · Herencia y polimorfismo
+## v3 Herencia y polimorfismo
 ```java
 public abstract class CitaMedica {               // común: id, datos, activa, equals, hashCode
     public abstract void mostrarDetalles();

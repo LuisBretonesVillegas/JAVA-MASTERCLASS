@@ -1,4 +1,4 @@
-# Sesión 02 · Condicionales
+# Sesión 02 Condicionales
 
 Selección con `if / else if / else` y `switch`, conversiones entre tipos y argumentos de `main`. Teoría asociada: [Tema 1](../teoria/Tema01.md) (estructuras selectivas).
 

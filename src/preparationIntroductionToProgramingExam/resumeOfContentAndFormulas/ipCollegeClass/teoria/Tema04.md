@@ -1,4 +1,4 @@
-# Tema 4 · Librerías básicas
+# Tema 4 Librerías básicas
 
 Las clases de la biblioteca estándar: `String`, `StringBuffer`/`StringBuilder`, wrappers, `Math`, `BigInteger`/`BigDecimal`, `Arrays`, y en el anexo `System`, `Runtime`, fechas y `Random`. Práctica asociada: [Sesión 07](../practicas/Sesion07.md).
 
@@ -35,12 +35,12 @@ Enteros de cualquier tamaño y reales de precisión arbitraria. Inmutables. Se c
 ## Arrays (`java.util.Arrays`, métodos estáticos)
 `sort(a)` (objetos: necesitan `Comparable`), `equals(a, b)` (elemento a elemento, usa `equals` en objetos), `fill(a, v)`, `toString(a)`, `binarySearch(a, k)` (**a ordenado**; negativo si no está), `copyOf(a, n)`, `copyOfRange(a, ini, fin)`.
 
-## Anexo · System y Runtime
+## Anexo System y Runtime
 - `System.out`, `System.err`, `System.in`. No se instancia: todo es `static`.
 - `currentTimeMillis()` (desde 1/1/1970), `nanoTime()` (para medir duraciones), `exit(0|1)`, `getProperty("java.version" | "os.name" | "user.dir" | "user.home" | "line.separator"...)`, `arraycopy(orig, ini, dest, iniDest, n)`.
 - `Runtime.getRuntime()` (singleton): `totalMemory()`, `freeMemory()`, `maxMemory()` en bytes, `availableProcessors()`.
 
-## Anexo · Fechas con java.time (Java 8+, la recomendada)
+## Anexo Fechas con java.time (Java 8+, la recomendada)
 `java.util.Date`/`Calendar` es la API antigua (en `Calendar` enero es 0).
 ```java
 LocalDate hoy = LocalDate.now();
@@ -57,7 +57,7 @@ Period.between(f, g).getYears();
 `LocalTime` (hora), `LocalDateTime` (fecha y hora: `LocalDateTime.of(2027, 2, 12, 10, 30)`, patrón `"dd/MM/yyyy HH:mm"`), `Instant`, `Duration`.
 Lectura validada: `do { try { f = LocalDate.parse(sc.nextLine(), fmt); ok = true; } catch (DateTimeParseException e) { ... } } while (!ok);`
 
-## Anexo · Random (`java.util`)
+## Anexo Random (`java.util`)
 `new Random()` o `new Random(semilla)` (misma semilla → misma secuencia). `nextInt(n)` en `[0, n)`, `nextDouble()` en `[0, 1)`, `nextBoolean()`, `nextGaussian()` (media 0, desviación 1).
 - Dado regular: `random.nextInt(6) + 1`.
 - Dado cargado: sacar `1..100` y restar las probabilidades acumuladas de cada cara hasta que el valor quede dentro.

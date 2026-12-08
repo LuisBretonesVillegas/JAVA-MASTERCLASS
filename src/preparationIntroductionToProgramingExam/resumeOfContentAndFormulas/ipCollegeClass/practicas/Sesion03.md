@@ -1,4 +1,4 @@
-# Sesión 03 · Bucles y esqueleto de menú
+# Sesión 03 Bucles y esqueleto de menú
 
 Iteración con `for`, `while` y `do-while`, bucles anidados y el **menú con `do-while` + `switch`**, que aparece en todos los exámenes. Teoría asociada: [Tema 1](../teoria/Tema01.md) (estructuras repetitivas).
 

@@ -1,4 +1,4 @@
-# Tema 6 · Ordenación y búsqueda
+# Tema 6 Ordenación y búsqueda
 
 Arrays de objetos, operaciones avanzadas con arrays y matrices, los algoritmos de ordenación directos (burbuja, inserción, selección) y las búsquedas lineal y binaria, también sobre arrays de `Comparable`. Práctica asociada: [Sesión 09](../practicas/Sesion09.md).
 

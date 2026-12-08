@@ -192,7 +192,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 <body>
 <header><div class="bar">
   <button id="menuBtn" aria-label="Menú">Menú</button>
-  <a class="brand" href="#"><b>Luis Bretones</b><small>Apuntes · IP Java</small></a>
+  <a class="brand" href="#"><b>Luis Bretones</b><small>Apuntes IP Java</small></a>
   <nav class="tabs" id="tabs"></nav>
   <input id="search" type="search" placeholder="Buscar en los apuntes…" autocomplete="off">
 </div></header>
@@ -230,7 +230,7 @@ function liangHead(comment){
   const m = comment.match(/^\s*(\d)\s*stars?\b[ \t]*(?:\/\/[ \t]*(.*))?\r?\n/i);
   return m ? {level:Math.min(+m[1],3), note:(m[2]||"").trim(), rest:comment.slice(m[0].length)} : {level:null, note:"", rest:comment};
 }
-const SECTION = {"05":["Condicionales y métodos","cond"],"06":["Bucles y números","loop"],"07":["POO I · clases y herencia","poo"],"08":["POO II · composición y polimorfismo","poo"],"09":["Arrays","arr"]};
+const SECTION = {"05":["Condicionales y métodos","cond"],"06":["Bucles y números","loop"],"07":["POO I, clases y herencia","poo"],"08":["POO II, composición y polimorfismo","poo"],"09":["Arrays","arr"]};
 
 function place(path){
   const name = path.split("/").pop(); let m;
@@ -238,22 +238,22 @@ function place(path){
     const rel = path.slice(PREP.length);
     if (/ipCollegeClass\/Analisis/.test(rel)) return {area:"examen", sub:"Análisis", order:0};
     if (rel.includes("/contenidosPOOExamen/")) return {area:"examen", sub:"Fichas de POO", order: name==="README.md" ? 1 : 2 + parseInt(name)||9};
-    if (/ipCollegeClass\/teoria\//.test(rel)) return {area:"resumenes", sub:"IP2027 · Teoría", order:0};
-    if (/ipCollegeClass\/practicas\//.test(rel)) return {area:"resumenes", sub:"IP2027 · Prácticas", order:0.5};
+    if (/ipCollegeClass\/teoria\//.test(rel)) return {area:"resumenes", sub:"IP2027 Teoría", order:0};
+    if (/ipCollegeClass\/practicas\//.test(rel)) return {area:"resumenes", sub:"IP2027 Prácticas", order:0.5};
     if (/ipCollegeClass\//.test(rel)) return {area:"resumenes", sub:"IP2027", order:0};
     if (/udemyCourse\//.test(rel)) return {area:"resumenes", sub:"Udemy", order:1};
     if (rel.startsWith("practiceExams/")) return {area:"simulacros", sub:"Exámenes de práctica", order:parseInt((name.match(/\d+/)||[9])[0])};
     if ((m = rel.match(/^exercisesLiang\/(?:section|chapter)(\d+)\//))){
       const c = m[1].padStart(2,"0"), ch = CHAPTER[c] || ["",null];
       const n = name.match(/(\d+)_(\d+)\.java$/);
-      return {area:"liang", sub:`Capítulo ${c}${ch[0]?" · "+ch[0]:""}`, order:parseInt(c), type:ch[1], priority:priorityOf(rel), num: n ? parseInt(n[1])*1000+parseInt(n[2]) : 1e9, numLabel: n ? `${n[1]}.${n[2]}` : ""};
+      return {area:"liang", sub:`Capítulo ${c}${ch[0]?" "+ch[0]:""}`, order:parseInt(c), type:ch[1], priority:priorityOf(rel), num: n ? parseInt(n[1])*1000+parseInt(n[2]) : 1e9, numLabel: n ? `${n[1]}.${n[2]}` : ""};
     }
     if (rel.startsWith("Notes/")) return {area:"notas", sub:"Estudio", order:/Seleccion/.test(name)?0:1};
     return {area:"resumenes", sub:"Otros", order:5};
   }
   if ((m = path.match(/^section(\d+)\//))){
     const s = m[1].padStart(2,"0"), sec = SECTION[s] || ["",null];
-    return {area:"udemy", sub:`Sección ${s} · ${sec[0]}`, order:parseInt(s), type:sec[1]};
+    return {area:"udemy", sub:`Sección ${s} ${sec[0]}`, order:parseInt(s), type:sec[1]};
   }
   return null;
 }
@@ -279,7 +279,7 @@ function build(){
     d.mtime = Math.max(...d.files.map(f=>f.mtime));
     const last = d.key.split("/").pop();
     d.title = d.folder ? "Ejercicio " + last.replace("exercise","")
-      : (d.numLabel ? d.numLabel + " · " : "") + last.replace(/\.(md|java)$/,"").replace(/\d+_\d+$/,"").replace(/([A-Za-z])(\d)/g,"$1 $2").replace(/_/g," ").replace(/([a-z])([A-Z])/g,"$1 $2");
+      : (d.numLabel ? d.numLabel + " " : "") + last.replace(/\.(md|java)$/,"").replace(/\d+_\d+$/,"").replace(/([A-Za-z])(\d)/g,"$1 $2").replace(/_/g," ").replace(/([a-z])([A-Z])/g,"$1 $2");
     d.desc = "";
     const t = cache.get(d.files[0].path)?.text;
     if (t){
@@ -298,8 +298,8 @@ function build(){
   docs.sort((a,b)=> AREAS.findIndex(x=>x.id===a.area)-AREAS.findIndex(x=>x.id===b.area) || a.order-b.order || (a.priority??9)-(b.priority??9) || (a.num??0)-(b.num??0) || a.key.localeCompare(b.key,undefined,{numeric:true}));
 }
 const inArea = id => docs.filter(d=>d.area===id);
-// "Sección 05 · Condicionales y métodos" → {kick:"Sección 05", title:"Condicionales y métodos"}
-function splitSub(sub){ const m = sub.match(/^((?:Sección|Capítulo) \d+)(?: · (.+))?$/); return m ? {kick:m[2]?m[1]:"", title:m[2]||m[1]} : {kick:"", title:sub}; }
+// "Sección 05 Condicionales y métodos" → {kick:"Sección 05", title:"Condicionales y métodos"}
+function splitSub(sub){ const m = sub.match(/^((?:Sección|Capítulo) \d+)(?: (.+))?$/); return m ? {kick:m[2]?m[1]:"", title:m[2]||m[1]} : {kick:"", title:sub}; }
 function subLabel(sub){ const sp = splitSub(sub); return (sp.kick?`<small>${esc(sp.kick)}</small>`:"") + esc(sp.title); }
 function groupBy(list){ const g=new Map(); for (const d of list){ if(!g.has(d.sub)) g.set(d.sub,[]); g.get(d.sub).push(d); } return g; }
 
@@ -469,7 +469,7 @@ async function renderDoc(d, q){
 
   const h1 = md.querySelector("h1");
   const tags = d.type ? `<span class="tag" style="${cv(d.type)}">${TYPES[d.type].label.toLowerCase()}</span>${levelTags(d)}` : "";
-  h1?.insertAdjacentHTML("afterend", `<div class="meta">${tags}<span class="path">src/${esc(d.key)} · editado ${new Date(d.mtime/1e6).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}</span></div>`);
+  h1?.insertAdjacentHTML("afterend", `<div class="meta">${tags}<span class="path">src/${esc(d.key)}, editado ${new Date(d.mtime/1e6).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}</span></div>`);
   md.querySelectorAll("pre code").forEach(el=>hljs.highlightElement(el));
 
   // enlaces relativos entre apuntes y anclas internas
@@ -525,7 +525,7 @@ document.getElementById("menuBtn").onclick = ()=>{
 };
 window.addEventListener("hashchange", ()=>render(false));
 marked.setOptions({gfm:true});
-if (window.EMBEDDED){ const b = document.querySelector(".brand"); b.href = "/"; b.querySelector("small").textContent = "Study · IP Java"; }
+if (window.EMBEDDED){ const b = document.querySelector(".brand"); b.href = "/"; b.querySelector("small").textContent = "Study IP Java"; }
 
 let sig = "";
 async function poll(){
