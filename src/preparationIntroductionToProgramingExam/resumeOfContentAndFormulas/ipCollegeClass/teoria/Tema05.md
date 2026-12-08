@@ -1,6 +1,6 @@
 # Tema 5 · Clases y objetos
 
-Principios de la POO, clases, constructores, métodos básicos (`toString`, `equals`, `compareTo`), paquetes y visibilidad, paso de objetos, composición, herencia, clases abstractas, interfaces y excepciones. Prácticas asociadas: [Sesión 07](../practicas/Sesion07.md) y [08](../practicas/Sesion08.md). Las fichas de [contenidosPOOExamen](../contenidosPOOExamen/README.md) lo aplican al formato del examen.
+Principios de la POO, clases, constructores, métodos básicos (`toString`, `equals`, `compareTo`), paquetes y visibilidad, paso de objetos, composición, herencia, clases abstractas, interfaces y excepciones. Prácticas asociadas: [Sesión 07](../practicas/Sesion07.md), [08](../practicas/Sesion08.md) y [09](../practicas/Sesion09.md) (excepciones). Las fichas de [contenidosPOOExamen](../contenidosPOOExamen/README.md) lo aplican al formato del examen.
 
 ## Principios
 - POO: el programa se organiza alrededor de los **datos** (objetos = estado + comportamiento), no de las funciones.
@@ -88,8 +88,11 @@ try {
     // se ejecuta siempre
 }
 ```
-- Jerarquía: `Throwable` → `Error` (graves, de la JVM, no se tratan) y `Exception` (las que trata el programa). `RuntimeException` y derivadas no hace falta declararlas.
-- Solo se ejecuta el primer `catch` que encaja.
+- Jerarquía: `Throwable` → `Error` (graves, de la JVM, no se tratan) y `Exception` (las que trata el programa).
+- **Comprobadas** (`IOException`, `FileNotFoundException`, `ParseException`…): el compilador obliga a capturarlas o declararlas con `throws`. **No comprobadas** (`RuntimeException` y derivadas): no hace falta, suelen ser errores de programación.
+- Las habituales: `ArithmeticException` (división entera por 0), `ArrayIndexOutOfBoundsException`, `NullPointerException`, `NumberFormatException` (`Integer.parseInt("doce")`), `InputMismatchException` (`Scanner.nextInt()` con texto), `ClassCastException`, `IllegalArgumentException` (argumento no válido, la que se lanza al validar).
+- Solo se ejecuta el primer `catch` que encaja. `finally` se ejecuta siempre, haya excepción o no (cerrar recursos).
+- `throw` lanza una excepción; `throws` en la cabecera declara las que puede lanzar el método. Validar en el constructor/setter y lanzar `IllegalArgumentException` antes de asignar nada (ver [Sesión 09](../practicas/Sesion09.md)).
 - **Excepción propia**:
 ```java
 public class DemasiadoRapidoException extends Exception {
@@ -100,6 +103,7 @@ public void acelerar(int v) throws DemasiadoRapidoException {
     velocidad += v;
 }
 ```
+Otro ejemplo de los apuntes de excepciones: `EdadInvalidaException extends Exception`, lanzada por `setEdad` cuando la edad es negativa; quien llama a `setEdad` está obligado a usar `try-catch` (o a propagarla con `throws`) por ser comprobada.
 
 ## Ejercicios resueltos del tema
 | # | Clases | Qué enseña |

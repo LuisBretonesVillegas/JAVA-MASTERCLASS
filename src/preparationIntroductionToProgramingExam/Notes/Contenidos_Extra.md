@@ -13,9 +13,9 @@ Complementa:
 | Fase | Qué hacer | Material |
 |---|---|---|
 | 1 | Menú + lectura validada de memoria, sin mirar | `practicas/Sesion03.md` (esqueleto de menú) |
-| 2 | Algoritmos 1D: invertir, máx/mín, duplicados, mezcla lineal, Fisher-Yates, binaria | libro, cap. 7 |
+| 2 | Algoritmos 1D: invertir, máx/mín, duplicados, mezcla lineal, Fisher-Yates, binaria | `teoria/Tema06.md`, libro, cap. 7 |
 | 3 | Matrices: traspuesta, triangulares, diagonales, rotar, suma de filas/columnas, 2 mejores | libro, cap. 8 |
-| 4 | Clase modelo + `toString`/`equals`/`compareTo` | `practicas/Sesion08.md` (citas v1-v3), `contenidosPOOExamen/01-02`, libro caps. 9, 11 y 13 |
+| 4 | Clase modelo + `toString`/`equals`/`compareTo` | `practicas/Sesion08.md` (citas v1-v3), `practicas/Sesion09.md` (validación y ordenación de citas), `contenidosPOOExamen/01-02`, libro caps. 9, 11 y 13 |
 | 5 | Parser con `split` + excepción propia + contenedor + inserción | `contenidosPOOExamen/03-06`, libro cap. 12 |
 | 6 | Exámenes cronometrados (2 h) en papel, del más antiguo al más reciente | `../practiceExams/` |
 | 7 | Rehacer la práctica de la **sesión 10 de IP2027** cuando salga | la más parecida al examen |
