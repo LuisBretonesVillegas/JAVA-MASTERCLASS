@@ -246,7 +246,8 @@ function place(path){
     if (rel.startsWith("practiceExams/")) return {area:"simulacros", sub:"Exámenes de práctica", order:parseInt((name.match(/\d+/)||[9])[0])};
     if ((m = rel.match(/^exercisesLiang\/(?:section|chapter)(\d+)\//))){
       const c = m[1].padStart(2,"0"), ch = CHAPTER[c] || ["",null];
-      const n = name.match(/(\d+)_(\d+)\.java$/);
+      const pkg = rel.match(/^exercisesLiang\/[^/]+\/[^/]+\/([^/]+)\//);          // ejercicio con varias clases en su propio paquete
+      const n = (pkg ? pkg[1] : name).match(/(\d+)_(\d+)(?:\.java)?$/);
       return {area:"liang", sub:`Capítulo ${c}${ch[0]?" "+ch[0]:""}`, order:parseInt(c), type:ch[1], priority:priorityOf(rel), num: n ? parseInt(n[1])*1000+parseInt(n[2]) : 1e9, numLabel: n ? `${n[1]}.${n[2]}` : ""};
     }
     if (rel.startsWith("Notes/")) return {area:"notas", sub:"Estudio", order:/Seleccion/.test(name)?0:1};
@@ -269,7 +270,7 @@ function build(){
   const map = new Map();
   for (const f of files){
     const pl = place(f.path); if (!pl) continue;
-    const ex = f.path.match(/^(section\d+\/exercise\d+)\//);
+    const ex = f.path.match(/^(section\d+\/exercise\d+)\//) || f.path.match(/^(preparationIntroductionToProgramingExam\/exercisesLiang\/[^/]+\/[^/]+\/[^/]+)\//);
     const key = ex ? ex[1] : f.path;
     if (!map.has(key)) map.set(key, {key, ...pl, files:[], folder:!!ex});
     map.get(key).files.push(f);
@@ -279,8 +280,10 @@ function build(){
     d.files.sort((a,b)=> isStatement(b.path)-isStatement(a.path) || a.path.localeCompare(b.path));
     d.mtime = Math.max(...d.files.map(f=>f.mtime));
     const last = d.key.split("/").pop();
-    d.title = d.folder ? "Ejercicio " + last.replace("exercise","")
-      : (d.numLabel ? d.numLabel + " " : "") + last.replace(/\.(md|java)$/,"").replace(/\d+_\d+$/,"").replace(/([A-Za-z])(\d)/g,"$1 $2").replace(/_/g," ").replace(/([a-z])([A-Z])/g,"$1 $2");
+    const human = s => s.replace(/\.(md|java)$/,"").replace(/\d+_\d+$/,"").replace(/([A-Za-z])(\d)/g,"$1 $2").replace(/_/g," ").replace(/([a-z])([A-Z])/g,"$1 $2").replace(/^./, c=>c.toUpperCase()).trim();
+    d.title = d.folder && d.area==="liang" ? (/^exercise\d/i.test(last) ? "Ejercicio " + d.numLabel : (d.numLabel ? d.numLabel + " " : "") + human(last))
+      : d.folder ? "Ejercicio " + last.replace("exercise","")
+      : (d.numLabel ? d.numLabel + " " : "") + human(last);
     d.desc = "";
     const t = cache.get(d.files[0].path)?.text;
     if (t){
@@ -291,7 +294,7 @@ function build(){
       } else {
         let st = isStatement(d.files[0].path) ? t : (t.match(/\/\*([\s\S]*?)\*\//)||[])[1] || "";
         if (d.area==="liang"){ const h = liangHead(st); d.level = h.level; d.note = h.note; st = h.rest; }
-        d.desc = st.replace(/^\s*\* ?/gm,"").replace(/\s+/g," ").trim();
+        d.desc = st.replace(/^\s*\* ?/gm,"").replace(/■■\s*/g,"• ").replace(/\s+/g," ").trim();
       }
       if (d.desc.length > 170) d.desc = d.desc.slice(0,167).replace(/\s\S*$/,"") + "…";
     }
@@ -441,7 +444,7 @@ async function renderDoc(d, q){
   for (const f of d.files){
     const text = await getText(f), name = f.path.split("/").pop();
     if (name.endsWith(".md")) body += marked.parse(text);
-    else if (isStatement(f.path)) body += `<h2>Enunciado</h2><div class="statement">${esc(text.trim())}</div>`;
+    else if (isStatement(f.path)) body += `<h2>Enunciado</h2><div class="statement">${esc((d.area==="liang" ? liangHead(text).rest : text).replace(/■■\s*/g,"• ").trim())}</div>`;
     else {
       const m = text.match(/^\s*\/\*([\s\S]*?)\*\/\s*/), single = d.files.length === 1;
       const stmt = m ? (d.area==="liang" ? liangHead(m[1]).rest : m[1]) : "";
