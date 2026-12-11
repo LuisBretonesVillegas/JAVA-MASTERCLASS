@@ -102,7 +102,7 @@ Tendencia: ordinario con array 1D, extraordinario con matriz (5 de 6). Apuesta: 
 - La presentación lo llama lenguaje «secundario» (Java es el principal) y el examen es «teoría + ejercicios de programación», sin decir el lenguaje.
 - Lo más probable: el examen sigue en Java. Si Python aparece, lo esperable es algo pequeño: traducir o leer un algoritmo corto, o un apartado de un ejercicio, no los 5 puntos.
 - Preparación barata, por si acaso: escribir en Python, en papel, los algoritmos de las sesiones 03 a 06 (bucles, listas, matrices como listas de listas, funciones con `def`) y una clase sencilla con `__init__` y `__str__`. Mira las versiones `.py` de tus prácticas 01 a 07.
-- Para practicar: [Simulacro 3 (ordinario)](../../practiceExams/Simulacro_03_Python_Ordinario.md) y [Simulacro 4 (extraordinario)](../../practiceExams/Simulacro_04_Python_Extraordinario.md), en Python y con los candidatos más probables de cada ejercicio.
+- Para practicar: [Simulacro 3 (ordinario)](../../practiceExams/Simulacro_03_Python_Ordinario.md) y [Simulacro 4 (extraordinario)](../../practiceExams/Simulacro_04_Python_Extraordinario.md) y [Simulacro 5 (tabla de decisión y tema nuevo)](../../practiceExams/Simulacro_05_Python_TablaDecision.md), en Python y con los candidatos más probables de cada ejercicio.
 - Pregunta al profesor si el examen tendrá Python: es la forma más fiable de salir de dudas.
 
 ## 5. ¿Hacen falta más exámenes?
