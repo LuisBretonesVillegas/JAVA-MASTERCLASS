@@ -56,14 +56,49 @@ Igual con el ejercicio 1, que sale de las sesiones 04-06 (`MezclaLineal`, `Matri
 **Cuando la sesión 10 de IP2027 esté publicada, esa es la práctica que hay que dominar.**
 
 ## 4. Predicción para la convocatoria 26/27
-- Ej. 1: menú + lectura validada + un algoritmo de array/matriz no repetido (búsqueda binaria,
-  eliminar duplicados, rotar, matriz simétrica, fila/columna máxima, espiral…).
-- Ej. 2: dominio nuevo (biblioteca, tienda, liga deportiva, vuelos…) con:
-  `toString` + `equals` + `Comparable` (doble criterio) + **parser con `split` y excepción propia** +
-  clase contenedora con array y **ordenación por inserción**, o barajar/sorteo.
+Actualizada el 11/12/2026, con IP2027 hasta la [Sesión 09](practicas/Sesion09.md) y el [Tema 6](teoria/Tema06.md). La Sesión 10 aún no está publicada.
+Fechas probables, por los años anteriores: ordinario hacia el 15 de enero de 2027 y extraordinario a principios de febrero.
+
+### Ejercicio 2: el tema lo marcan las prácticas de POO del curso
+
+| Curso | Prácticas de POO | Ejercicio 2 del examen |
+|---|---|---|
+| 24/25 | S10: `Baraja`, `Carta`, `CartaEspañola`, `CartaFrancesa` | barajas (ordinario y extraordinario) |
+| 25/26 | S08: playlist con `Cancion`; S10: `Cancion`, `MultimediaParser`, `ParseException` | canciones y álbumes |
+| 26/27 | S08 y S09: `CitaMedica`, `Agenda`, `CitaPresencial`, `CitaTelemedicina` | ¿citas médicas? (depende de la S10) |
+
+Lo que cae pase lo que pase con la S10, porque ha caído siempre o casi siempre:
+1. Clase modelo con constructor, `toString` y `equals`.
+2. `Comparable` con criterio doble (A y, si empata, B).
+3. Clase contenedora con array de objetos y contador (`agregar`, `buscar`, `mostrar`).
+4. Un algoritmo sobre ese array: ordenar (inserción, burbuja o selección, como en la [Sesión 09](practicas/Sesion09.md)), barajar o sortear.
+5. Parser con `split` y **excepción propia comprobada** (`extends Exception`), lanzada con `throw` y capturada en la App.
+
+**Escenarios según la Sesión 10 de IP2027** (revisar en cuanto se publique):
+
+| Si la S10... | Entonces el ejercicio 2 probablemente sea... | Qué practicar |
+|---|---|---|
+| sigue con las citas médicas (p. ej., `CitaParser` y `ParseException`) | citas médicas: `CitaMedica` con `equals` por id, `compareTo` por `fechaHora` e id, `Agenda` con `CitaMedica[]`, ordenar, parsear `"CITA;profesional;especialidad;2027-02-12T10:30"` con `LocalDateTime.parse` | rehacer las citas v1 a v3 y la S09 en papel, más un parser propio |
+| cambia de tema (como las barajas en 24/25) | **el tema de la S10**: su modelo, su contenedor y su algoritmo, con nombres o datos cambiados | rehacer la S10 entera en papel, sin mirar, en menos de 1 hora |
+| mezcla herencia y parser (como la S10 de 25/26) | clase abstracta con 2 subclases, polimorfismo y parser que crea el subtipo según el prefijo de la línea | `abstract`, `super(...)`, `@Override`, `instanceof` y un `switch` sobre el prefijo |
+
+Lo que **no** hay que dar por hecho: que el tema sea seguro (solo hay dos años de precedente) ni que caiga herencia (2 de 6). Si la S10 introduce algo nuevo (interfaces propias, `static final` con datos de prueba, otro algoritmo como sorteo o reparto), cuenta con que aparezca en el examen.
+
+### Ejercicio 1: algoritmos practicados que aún no han caído
+Las sesiones 04 a 06 de IP2027 son iguales que las de los dos cursos anteriores, y de ahí salieron todos los ejercicios 1.
+Ya han caído: mezcla lineal, traspuesta y triangular, rotar 90°, media por fila y 2 mejores por columna, Fisher-Yates, diagonales y fila de suma mayor.
+
+Candidatos, de más a menos probable:
+1. **Estadística de un array**: media, varianza, desviación típica y **moda** ([Sesiones 04](practicas/Sesion04.md) y [06](practicas/Sesion06.md)).
+2. **Multiplicación de matrices**, suma y producto por escalar ([Sesiones 05](practicas/Sesion05.md) y 06, Tema 6).
+3. **Suma de columnas** o columna de suma mayor, y **matriz simétrica** (Tema 6).
+4. **Tabla de decisión**: Laplace, Wald, optimista y Hurwicz (Sesión 06; nunca ha caído).
+5. Arrays 1D: invertir, máximo y mínimo, leer validando el orden ascendente, búsqueda binaria u ordenar un `int[]` (Sesión 09).
+
+Tendencia: ordinario con array 1D, extraordinario con matriz (5 de 6). Apuesta: ordinario con **estadística y moda** o **invertir o buscar**; extraordinario con **multiplicación de matrices**, **simétrica** o **tabla de decisión**.
 
 ## 5. ¿Hacen falta más exámenes?
 Con 6 exámenes de 3 cursos el patrón es estable. Serían útiles:
 - Exámenes **22/23 o anteriores** (para ver si la herencia o las interfaces propias pesan más).
 - Exámenes **parciales o de evaluación continua** de IP2027, si los hay.
-- El **enunciado de la sesión 10 de IP2027** en cuanto se publique (es el mejor indicador).
+- El **enunciado de la sesión 10 de IP2027** en cuanto se publique (es el mejor indicador; con él se elige el escenario de la sección 4).

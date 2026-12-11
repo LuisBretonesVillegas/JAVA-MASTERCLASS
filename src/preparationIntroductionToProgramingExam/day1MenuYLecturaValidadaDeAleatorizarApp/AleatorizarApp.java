@@ -1,0 +1,4 @@
+package preparationIntroductionToProgramingExam.day1MenuYLecturaValidadaDeAleatorizarApp;
+
+public class AleatorizarApp {
+}
