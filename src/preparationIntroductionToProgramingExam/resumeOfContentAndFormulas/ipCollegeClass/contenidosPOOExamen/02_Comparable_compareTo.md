@@ -1,7 +1,6 @@
-# 2. `Comparable` y `compareTo`, casi siempre con criterio doble
+# `Comparable` y `compareTo`
 
-Ha caído en **los 6 exámenes**. En la UAL se usa la versión **sin genéricos** (`Comparable` y `compareTo(Object o)`),
-aunque la versión `Comparable<T>` también es válida.
+Cómo decir qué objeto va antes, con dos criterios. En clase se usa `Comparable` sin genéricos: `compareTo(Object o)`.
 
 ## Contrato
 `a.compareTo(b)` devuelve: **negativo** si `a < b`, **0** si son iguales y **positivo** si `a > b`.

@@ -205,7 +205,7 @@ const PREP = "preparationIntroductionToProgramingExam/";
 const AREAS = [
   {id:"teoria",    name:"Teoría",           desc:"Un resumen por cada tema de teoría de IP2027 (temas 01-06)."},
   {id:"practicas", name:"Prácticas",        desc:"Un resumen por cada sesión de prácticas de IP2027 (sesiones 01-10), con firmas, fórmulas y patrones."},
-  {id:"examen",    name:"Examen",           desc:"Lo que puede caer este año, solo con contenido de las prácticas, y las fichas de POO."},
+  {id:"examen",    name:"Examen",           desc:"Lo que puede caer este año y una ficha de repaso para cada parte."},
   {id:"simulacros",name:"Simulacros",       desc:"Exámenes completos de práctica con el formato de la UAL, salida esperada y solución plegada. Empieza por el 6."},
   {id:"udemy",     name:"Extra Udemy",    desc:"Apoyo: resumen y ejercicios del curso Java Masterclass (secciones 05 a 09), filtrables por tipo."},
   {id:"liang",     name:"Extra Liang",    desc:"Apoyo: ejercicios resueltos del libro de Liang, por capítulo y filtrables por prioridad y dificultad."},
@@ -237,8 +237,8 @@ function place(path){
   const name = path.split("/").pop(); let m;
   if (path.startsWith(PREP)){
     const rel = path.slice(PREP.length);
-    if (/ipCollegeClass\/Analisis/.test(rel)) return {area:"examen", sub:"Análisis", order:0};
-    if (rel.includes("/contenidosPOOExamen/")) return {area:"examen", sub:"Fichas de POO", order: name==="README.md" ? 1 : 2 + parseInt(name)||9};
+    if (/ipCollegeClass\/Analisis/.test(rel)) return {area:"examen", sub:"Qué entra", order:0};
+    if (rel.includes("/contenidosPOOExamen/")) return {area:"examen", sub:"Fichas de repaso", order: 2 + parseInt(name)||9};
     if (/ipCollegeClass\/teoria\//.test(rel)) return {area:"teoria", sub:"Temas", order:0};
     if (/ipCollegeClass\/practicas\//.test(rel)) return {area:"practicas", sub:"Sesiones", order:0};
     if (/ipCollegeClass\//.test(rel)) return {area:"examen", sub:"Otros", order:9};
@@ -350,15 +350,14 @@ async function render(keepScroll){
 function renderHome(){
   const find = re => docs.find(d=>re.test(d.key));
   const steps = [
-    [find(/Analisis_Examenes/), "Qué puede caer este año, con los candidatos estrella y el orden de estudio."],
+    [find(/Analisis_Examenes/), "Qué puede caer este año en cada ejercicio."],
     [find(/teoria\/Tema05/), "Teoría de clases y objetos, herencia, interfaces y excepciones."],
     [find(/practicas\/Sesion10/), "Agenda con array incompleto, polimorfismo y parser de citas. Lo más parecido al ejercicio 2."],
     [find(/Simulacro_06/), "La Sesión 10 convertida en examen ordinario. 2 horas."],
     [find(/practicas\/Sesion08/), "Citas médicas: clase, Comparable, composición y herencia, la base de la Sesión 10."],
     [find(/practicas\/Sesion03/), "Bucles y el esqueleto de menú que sale en todos los exámenes."],
-    [find(/contenidosPOOExamen\/README/), "Las seis fichas de POO, en orden de estudio."],
     [find(/Seleccion_Ejercicios/), "Los ejercicios del libro que más se parecen al examen."],
-    [find(/Contenidos_Extra/), "Plan por fases, errores típicos y la lista de simulacros."],
+    [find(/Contenidos_Extra/), "Orden de estudio, errores típicos y normas del examen."],
     [find(/Simulacro_07/), "Matrices y citas con herencia, como un extraordinario. 2 horas."],
   ].filter(s=>s[0]);
   const sims = inArea("simulacros");
@@ -398,6 +397,7 @@ function renderArea(id){
   let html = `<div class="page"><div class="kicker">Sección</div><h1 class="title-xl">${a.name}</h1><p class="intro">${a.desc}</p>${chips}`;
   let n = 0;
   for (const [sub, ds] of groupBy(list)){
+    if (id==="examen") n = 0;                 // cada bloque empieza en 01
     const sp = splitSub(sub), unit = (id==="udemy"||id==="liang") && ds[0].type ? (ds.length===1?"ejercicio":"ejercicios") : (ds.length===1?"apunte":"apuntes");
     html += `<div class="block">${sp.kick?`<div class="subkick">${esc(sp.kick)}</div>`:""}<div class="subhead"><h2>${esc(sp.title)}</h2><span class="count">${ds.length} ${unit}</span></div><div class="list">` + ds.map(d=>`<a class="row" href="#/${d.key}">
       <span class="n">${String(++n).padStart(2,"0")}</span><b>${esc(d.title)}</b><span class="go">Leer →</span>

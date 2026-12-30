@@ -1,6 +1,6 @@
-# 4. Excepciones: `try/catch`, `throw`, `throws` y excepciones propias
+# Excepciones
 
-Ha caído en los 2 exámenes de 25/26 (ord. y extra.), así que es muy probable que vuelva a salir.
+Cómo lanzar, declarar y capturar errores, y crear una excepción propia como `ParseException`.
 
 ## Jerarquía mínima
 ```

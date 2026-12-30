@@ -1,8 +1,6 @@
-# 1. Clase modelo: atributos, constructor, getters/setters, `toString` y `equals`
+# Clase modelo: constructor, `toString` y `equals`
 
-La clase modelo cae en el 100 % de los exámenes. `toString` sale siempre y `equals` en 4 de 6:
-Provincia (ord. 23/24), Carta (ord. 24/25), Cancion (ord. 25/26) y Album (extra. 25/26).
-Suele valer 1 punto y es de lo más fácil de sacar.
+Cómo escribir la clase de los datos, como `CitaMedica`. Suele valer entre 1 y 1,5 puntos.
 
 | Parte | Qué hay que escribir |
 |---|---|

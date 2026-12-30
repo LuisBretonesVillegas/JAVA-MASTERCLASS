@@ -4,7 +4,7 @@ Complementa:
 - `../resumeOfContentAndFormulas/udemyCourse/Resumen_Secciones05-09.md`
 - `../resumeOfContentAndFormulas/ipCollegeClass/teoria/` y `practicas/` (teoría de los temas 01-06 y prácticas de las sesiones 01-10 de IP2027)
 - `../resumeOfContentAndFormulas/ipCollegeClass/Analisis_Examenes_IP.md`
-- `../resumeOfContentAndFormulas/ipCollegeClass/contenidosPOOExamen/` (temas de POO del examen y dónde se ven en IP2027)
+- `../resumeOfContentAndFormulas/ipCollegeClass/contenidosPOOExamen/` (fichas de repaso de POO)
 - `Seleccion_Ejercicios_Libro_Java.md` (ejercicios del libro de Liang)
 
 ---
@@ -59,3 +59,19 @@ Empieza por el 6 y el 7, que salen de la Sesión 10:
 - [Simulacro 1: convocatoria ordinaria](../practiceExams/Simulacro_01_Ordinario.md): `BuscadorApp` (validar orden, moda, búsqueda binaria) + biblioteca (`Libro`, `Comparable` doble, parser con `FormatoLibroException`, inserción).
 - [Simulacro 2: convocatoria extraordinaria](../practiceExams/Simulacro_02_Extraordinario.md): `TemperaturasApp` (matriz de reales, medias por columna, desviación estándar) + liga de fútbol (`Comparable` triple, parser con `ResultadoInvalidoException`, burbuja).
 - Simulacros [3](../practiceExams/Simulacro_03_Python_Ordinario.md), [4](../practiceExams/Simulacro_04_Python_Extraordinario.md) y [5](../practiceExams/Simulacro_05_Python_TablaDecision.md), en Python: basta con el ejercicio 1, porque la POO en Python no entra.
+
+## 5. Orden de estudio
+1. **Terminar las prácticas 08, 09 y 10.** Son entrega obligatoria y, a la vez, el ejercicio 2.
+2. [Simulacro 6](../practiceExams/Simulacro_06_Java_Sesion10_Ordinario.md) en papel, 2 horas.
+3. Ejercicio 2 del examen de enero de 2026 (canciones): es el más parecido.
+4. [Simulacro 7](../practiceExams/Simulacro_07_Java_Sesion10_Extraordinario.md), con herencia y matrices.
+5. Un algoritmo de los [contenidos del examen](../resumeOfContentAndFormulas/ipCollegeClass/Analisis_Examenes_IP.md) al día, sin mirar: 20 minutos cada uno.
+6. [Simulacro 1](../practiceExams/Simulacro_01_Ordinario.md) y [2](../practiceExams/Simulacro_02_Extraordinario.md), con otros temas en el ejercicio 2.
+7. Los dos últimos días: errores y escribir de memoria `equals`, `compareTo`, `eliminarCita` y `parse`.
+
+## 6. Normas y requisitos para aprobar
+- El examen es el 80 % de la nota y hay que sacar **al menos la mitad**. Las prácticas son el 20 %, hay que superarlas y la nota final debe llegar a 5.
+- **Tercera entrega** (sesiones 07 a 10): un día cercano al examen, con la etiqueta (tag) de GitHub que diga el anuncio. Hay que **rellenar además un formulario de Google** antes de la hora límite.
+- Si superas las prácticas y suspendes el examen, las prácticas se guardan para el extraordinario. Al revés, no.
+- Lleva DNI o pasaporte. El móvil, apagado y en la mochila: usarlo es un cero y cuenta convocatoria.
+- Si decides no presentarte, entrega el enunciado y los folios en los **primeros 15 minutos**.

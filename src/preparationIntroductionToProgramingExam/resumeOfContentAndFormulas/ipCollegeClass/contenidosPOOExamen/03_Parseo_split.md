@@ -1,6 +1,6 @@
-# 3. Parsear cadenas con `split` y construir objetos
+# Parsear con `split`
 
-Ha caído en 4 de 6 exámenes y suele valer entre 1 y 2,5 puntos.
+Cómo convertir una línea de texto en un objeto, como hace `CitaParser`.
 
 ## API necesaria
 | Método | Uso |

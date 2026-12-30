@@ -1,6 +1,6 @@
-# 6. Algoritmos que se piden sobre arrays (de enteros o de objetos)
+# Algoritmos de arrays y matrices
 
-Solo los algoritmos que están en las **prácticas de este curso**. El apartado de más puntos (2 a 2,5) de cada ejercicio suele ser uno de ellos.
+El código de los algoritmos de las prácticas, listo para memorizar.
 
 ## Ordenación por inserción (sesiones 09 y 10)
 ```java

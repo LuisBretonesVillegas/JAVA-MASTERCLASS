@@ -1,31 +1,28 @@
-# 5. Herencia, clases abstractas, composición y clases contenedoras
+# Herencia y clases contenedoras
 
-## Herencia (examen de barajas 24/25: `CartaEspañola extends Carta`, `BarajaEspañola extends Baraja`)
+Cómo hacer una clase abstracta con sus subclases, y una clase que guarda un array de objetos, como `Agenda`.
+
+## Herencia
 ```java
-public abstract class Baraja {
-    protected Carta[] cartas;
-    protected int numCartas;
+public abstract class CitaMedica {
+    private LocalDateTime fechaHora;
 
-    public Baraja(int capacidad) {
-        cartas = new Carta[capacidad];
-        crearBaraja();                    // la subclase decide cómo se crea
-    }
-    protected abstract void crearBaraja();
+    public CitaMedica(LocalDateTime fechaHora) { this.fechaHora = fechaHora; }
+    public LocalDateTime getFechaHora() { return fechaHora; }
 
-    public void barajar() { … }          // común a todas (ver 06)
-    public void ordenar()  { … }
+    public abstract String generarRecordatorio();      // sin cuerpo: lo escribe cada subclase
 }
 
-public class BarajaFrancesa extends Baraja {
-    public static final String[] PALOS = {"Tréboles","Diamantes","Corazones","Picas"};
-    public BarajaFrancesa() { super(52); }
+public class CitaPresencial extends CitaMedica {
+    private String ubicacion;
 
+    public CitaPresencial(LocalDateTime fechaHora, String ubicacion) {
+        super(fechaHora);                              // siempre la primera línea
+        this.ubicacion = ubicacion;
+    }
     @Override
-    protected void crearBaraja() {
-        numCartas = 0;
-        for (String palo : PALOS)
-            for (int n = 1; n <= 13; n++)
-                cartas[numCartas++] = new CartaFrancesa(n, palo);
+    public String generarRecordatorio() {
+        return "Llegue a las " + getFechaHora().minusMinutes(15) + " a " + ubicacion;
     }
 }
 ```
@@ -34,48 +31,48 @@ Claves:
 - `protected` permite que las subclases accedan al atributo.
 - **Clase abstracta**: no se puede instanciar y puede tener métodos `abstract` sin cuerpo.
 - **Interfaz** (`interface Prestable { void prestar(); }`): la clase hace `implements`. `Comparable` es una interfaz.
-- **Polimorfismo**: `Baraja b = new BarajaEspañola();` → al llamar a `b.crearBaraja()` se ejecuta el método del hijo.
-- `instanceof` y *cast*: `if (m instanceof Podcast p) { … }` (Java 16+) o `((Podcast) m).getEpisodio()`.
+- **Polimorfismo**: `CitaMedica c = new CitaPresencial(...);` → al llamar a `c.generarRecordatorio()` se ejecuta el método del hijo.
+- `instanceof` y *cast*: `if (c instanceof CitaPresencial p) { … }` (Java 16+) o `((CitaPresencial) c).getUbicacion()`.
 
-## Composición (extra. 25/26: un `Album` tiene `Cancion[]`)
+## Composición: una `Agenda` tiene `CitaMedica[]`
 "Parte-todo fuerte": el todo crea y guarda las partes en su interior.
 
-## Clase contenedora: array + contador (aparece en 5 de 6 exámenes)
+## Clase contenedora: array + contador
 ```java
-public class ListaDeReproduccion {
+public class Agenda {
     private String nombre;
-    private Cancion[] canciones;
-    private int numCanciones;           // cuántas posiciones están ocupadas
+    private CitaMedica[] citas;
+    private int contador;           // cuántas posiciones están ocupadas
 
-    public ListaDeReproduccion(String nombre, int capacidadMaxima) {
+    public Agenda(String nombre, int capacidadMaxima) {
         this.nombre = nombre;
-        this.canciones = new Cancion[capacidadMaxima];
-        this.numCanciones = 0;
+        this.citas = new CitaMedica[capacidadMaxima];
+        this.contador = 0;
     }
 
-    public void agregarCancion(Cancion c) {
-        if (numCanciones < canciones.length) {
-            canciones[numCanciones] = c;
-            numCanciones++;
+    public void agregarCita(CitaMedica c) {
+        if (contador < citas.length) {
+            citas[contador] = c;
+            contador++;
         } else {
-            System.out.println("Lista llena");      // o lanzar una excepción
+            System.out.println("Agenda llena");      // o lanzar una excepción
         }
     }
 
-    public void mostrarCanciones() {
-        for (int i = 0; i < numCanciones; i++)      // hasta numCanciones, NO hasta length
-            System.out.println(canciones[i]);
+    public void mostrarCitas() {
+        for (int i = 0; i < contador; i++)      // hasta contador, NO hasta length
+            System.out.println(citas[i]);
     }
 
-    public boolean contiene(Cancion c) {             // usa equals
-        for (int i = 0; i < numCanciones; i++)
-            if (canciones[i].equals(c)) return true;
+    public boolean contiene(CitaMedica c) {             // usa equals
+        for (int i = 0; i < contador; i++)
+            if (citas[i].equals(c)) return true;
         return false;
     }
 
     public void eliminar(int pos) {                  // desplazar a la izquierda
-        for (int i = pos; i < numCanciones - 1; i++) canciones[i] = canciones[i + 1];
-        canciones[--numCanciones] = null;
+        for (int i = pos; i < contador - 1; i++) citas[i] = citas[i + 1];
+        citas[--contador] = null;
     }
 }
 ```
