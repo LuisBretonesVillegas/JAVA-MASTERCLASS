@@ -4,7 +4,9 @@ Libro: Y. Daniel Liang, *Introduction to Java Programming and Data Structures*, 
 Los números son los de los **Programming Exercises** al final de cada capítulo (edición *Global*;
 algunos números difieren de la edición de EE. UU.). Los asteriscos `*` del libro indican la dificultad.
 
-Prioridad: **Alta** = imprescindible (se parece a algo que ya ha caído), **Media** = muy recomendable, **Baja** = si sobra tiempo
+En los bloques A y B solo están los ejercicios que se corresponden con las prácticas de este curso.
+
+Prioridad: **Alta** = imprescindible (se parece a algo que puede caer), **Media** = muy recomendable, **Baja** = si sobra tiempo
 
 ---
 
@@ -17,13 +19,13 @@ Si un número no coincide con tu edición, búscalo por el título.
 | [01](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion01.md) | tipos, operadores, `Math` | 2.6 Sum the digits in an integer, 2.14 Health application: BMI, 4.1 Geometry: area of a pentagon |
 | [02](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion02.md) | condicionales | 3.1 Algebra: solve quadratic equations, 3.4 Random month, 3.5 Find future dates |
 | [03](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion03.md) | bucles, menú | 5.14 Compute the greatest common divisor, 5.18 Display four patterns using loops, rehaz cualquiera de los anteriores dentro de un menú `do-while` |
-| [04](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion04.md) | arrays 1D | 7.3 ✔, 7.9 ✔, 7.10 ✔, 7.12 ✔, 7.15 ✔, 7.19 ✔, 7.31 ✔, 7.11 Statistics: compute deviation (media y desviación, como `Estadistica`) |
+| [04](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion04.md) | arrays 1D | 7.3 ✔, 7.9 ✔, 7.10 ✔, 7.12 ✔, 7.19 ✔, 7.31 ✔, 7.11 Statistics: compute deviation (media y desviación, como `Estadistica`) |
 | [05](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion05.md) | matrices | 8.1 ✔, 8.2 Average the major diagonal, 8.5 Add two matrices, 8.6 Multiply two matrices |
 | [06](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion06.md) | métodos estáticos | **cap. 6**: 6.2 Sum the digits, 6.3 Palindrome integer, 6.5 Sort three numbers, 6.18 Check password (lo mismo que `Password` de la S07, con métodos), **8.10** Largest row and column y **8.13** Locate the smallest element (mínimos y máximos por fila, como `TablaDecision`), 7.11 hecho con métodos (`Estadistica`) |
 | [07](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion07.md) | librerías y primeras clases | 9.1 ✔, 9.2 ✔, 9.4 ✔ (`Random` con semilla, como `Dado`), 9.7 ✔, 10.1 ✔, 9.6 Stopwatch (`currentTimeMillis`, como `Sistema`), 10.3 MyInteger (wrappers), repaso de la sección 4.4 del libro (`String` y `Character`) |
 | [08](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion08.md) | `Object`, `Comparable`, composición, herencia | **10.9 The Course class** (array dentro de una clase, como `Agenda`), **11.2** Person/Student/Employee (jerarquía, como las citas v3), 11.1 Triangle, **13.1** Triangle abstracta, **13.5 / 13.6** Comparable (como `CitaMedica.compareTo`) |
 | [09](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion09.md) | excepciones, ordenación (inserción, burbuja, selección) y búsqueda (lineal y binaria), también con `Comparable[]` | **12.1** NumberFormatException y **12.3** InputMismatchException (como `ValidacionEntrada` y la validación del menú de `BusquedaApp`), **12.5** excepción propia (como `ElementoNoEncontradoException`), 7.20 ✔ burbuja, **23.1** Generic bubble sort (= `ordenacionBurbuja(Comparable[])`), 7.19 ✔ Sorted? (requisito de la binaria), lee las secciones **7.10** (búsqueda lineal y binaria) y **7.11** (selección) y programa la binaria iterativa con `int[]` y con `Comparable[]` |
-| 10 | herencia, clase abstracta, polimorfismo y parser con excepción propia | **13.1** Triangle abstracta (como `ElementoMultimedia`), **11.1** y **11.2** (subclases con `super(...)` y `toString` sobrescrito, como `Cancion` y `Podcast`), 11.3 Subclasses of Account, **13.5 / 13.6** `compareTo` en la clase base y en las subclases, **12.8 / 12.9** excepción propia en un parser (= `MultimediaParser` con `ParseException`), 11.4 Maximum element hecho con un array de `ElementoMultimedia` (polimorfismo) |
+| [10](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion10.md) | array incompleto, herencia, polimorfismo y parser con excepción propia | **10.9** The Course class, con `dropStudent` compactando (como `Agenda`), **13.1** Triangle abstracta (como `CitaMedica`), **11.1** y **11.2** (subclases con `super(...)` y `toString` sobrescrito, como `CitaPresencial` y `CitaTelemedicina`), **13.5 / 13.6** `compareTo` en la clase base, **12.8 / 12.9** excepción propia en un parser (= `CitaParser` con `ParseException`) |
 
 ---
 
@@ -35,17 +37,10 @@ Si un número no coincide con tu edición, búscalo por el título.
 | 7.3 | Count occurrence of numbers | array de contadores (moda, cifrado César) | Alta |
 | 7.9 / 7.10 | Find the (index of the) largest element | máximo y su posición | Alta |
 | 7.12 | Reverse an array | invertir **en el mismo array** | Alta |
-| 7.15 | Eliminate duplicates | candidato fuerte para el ej. 1 | Alta |
 | **7.19** | Sorted? | **validar que un array está ordenado** (ord. 23/24) | Alta |
 | 7.20 | Descending Bubble Sort | burbuja a mano | Alta |
 | **7.31** | Merge two sorted lists | **mezcla lineal** (ord. 23/24) | Alta |
-| **§7.5** | Random shuffling (Fisher-Yates) | **aleatorizar un array** (ord. 25/26, 2,5 puntos); no tiene número de ejercicio: está en la sección *Processing Arrays* | Alta |
-| 7.13 | Random number selector | aleatorio excluyendo valores (sorteo sin repetidos) | Media |
 | 7.17 | Sort students | ordenar dos arrays en paralelo (preparación para arrays de objetos) | Media |
-| 7.21 | Normalizing integers | recorrer con fórmula | Media |
-| 7.32 | Partition of a list | intercambios en un array | Media |
-| 7.6 | The Sieve of Eratosthenes | array de booleanos | Baja |
-| 7.23 | Game: locker puzzle | bucles + array de booleanos | Baja |
 
 Lee también la **sección 7.10 (Searching Arrays)**, con búsqueda lineal y binaria, y la **7.11 (Sorting Arrays)**, con selección. Son el tema 06 (*Ordenación y búsqueda*) y la sesión 09.
 
@@ -59,15 +54,8 @@ Lee también la **sección 7.10 (Searching Arrays)**, con búsqueda lineal y bin
 | **8.10** | Largest row and column | **fila o columna máxima** con matriz aleatoria | Alta |
 | 8.13 | Locate the smallest element | posición `[i][j]` del mínimo | Alta |
 | 8.3 | Sort students on grades | notas en una matriz (extra. 24/25) | Media |
-| 8.14 | Explore matrix | filas, columnas y diagonales con todos los valores iguales | Media |
-| 8.16 | Sort two-dimensional array | ordenar filas por su primer elemento | Media |
-| 8.26 / 8.27 | Row sorting / Column sorting | ordenar dentro de una matriz | Media |
-| 8.28 / 8.29 | (Strictly) identical arrays | comparar matrices | Media |
-| 8.35 | Largest block | reto: submatriz máxima | Baja |
-| 8.9 | Game: tic-tac-toe | diagonales + menú | Baja |
 
-**Extras que no vienen en el libro pero conviene programar:** traspuesta, triangular inferior/superior,
-rotar 90° (derecha e izquierda), matriz simétrica, recorrido en espiral.
+**De las prácticas, pero sin ejercicio en el libro:** rotar 90° a la izquierda y a la derecha, tabla de decisión (sesión 06) y eliminar compactando (sesión 10).
 
 ---
 
@@ -133,7 +121,7 @@ Lee la sección **"The Object's equals Method"** (cap. 11, justo después de 11.
 ---
 
 ## Plan mínimo si vas con poco tiempo (≈ 20 ejercicios)
-`7.12, 7.15, 7.19, 7.31, Fisher-Yates (§7.5), 8.1, 8.2, 8.10, 8.13, 9.1, 10.9, 11.1, 11.2, 12.1, 12.5, 12.8, 13.1, 13.5, 13.6, 23.1`
+`7.3, 7.11, 7.12, 7.19, 7.31, 8.1, 8.2, 8.6, 8.10, 8.13, 9.1, 10.9, 11.1, 11.2, 12.1, 12.5, 12.8, 13.1, 13.5, 13.6, 23.1`
 (13.1 y la binaria con `Comparable[]` entran por las sesiones 09 y 10)
 y además los 6 exámenes de `practiceExams` **cronometrados (2 h)**.
 

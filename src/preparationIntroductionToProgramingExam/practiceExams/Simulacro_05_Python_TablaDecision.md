@@ -7,7 +7,7 @@
 Mismo esquema que el examen: **Ejercicio 1 (5 puntos): matrices** y **Ejercicio 2 (5 puntos): POO**.
 Completa los simulacros [3](Simulacro_03_Python_Ordinario.md) y [4](Simulacro_04_Python_Extraordinario.md) con lo que quedaba de la [predicción para 26/27](../resumeOfContentAndFormulas/ipCollegeClass/Analisis_Examenes_IP.md):
 - Ejercicio 1: **tabla de decisión** (Laplace, Wald, optimista y Hurwicz, de la sesión 06), que nunca ha caído, y **columna de suma mayor** (la de filas cayó en el extraordinario 25/26).
-- Ejercicio 2: el escenario 2 de la predicción, en el que **la sesión 10 cambia de tema**. Aquí es un inventario de una tienda, con **burbuja**, **búsqueda binaria** y **dos excepciones propias**, como la sesión 09.
+- Ejercicio 2: un tema distinto de las citas: un inventario de una tienda, con **burbuja**, **búsqueda binaria** y **dos excepciones propias**, como la sesión 09.
 
 **Normas**: nada de `numpy`, `sort`, `sorted`, `sum`, `max`, `min` ni diccionarios. Las matrices son listas de listas creadas con su tamaño.
 

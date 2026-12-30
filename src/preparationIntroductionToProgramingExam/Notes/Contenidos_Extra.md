@@ -13,8 +13,8 @@ Complementa:
 | Fase | Qué hacer | Material |
 |---|---|---|
 | 1 | Menú + lectura validada de memoria, sin mirar | `practicas/Sesion03.md` (esqueleto de menú) |
-| 2 | Algoritmos 1D: invertir, máx/mín, duplicados, mezcla lineal, Fisher-Yates, binaria | `teoria/Tema06.md`, libro, cap. 7 |
-| 3 | Matrices: traspuesta, triangulares, diagonales, rotar, suma de filas/columnas, 2 mejores | libro, cap. 8 |
+| 2 | Algoritmos 1D de las prácticas: array incompleto, moda y estadística, ordenar, binaria, invertir, máx/mín, mezcla lineal | `teoria/Tema06.md`, libro, cap. 7 |
+| 3 | Matrices de las prácticas: multiplicar, suma de filas y columnas, diagonales, rotar, tabla de decisión | `practicas/Sesion05.md` y `Sesion06.md`, libro, cap. 8 |
 | 4 | Clase modelo + `toString`/`equals`/`compareTo` | `practicas/Sesion08.md` (citas v1-v3), `practicas/Sesion09.md` (validación y ordenación de citas), `contenidosPOOExamen/01-02`, libro caps. 9, 11 y 13 |
 | 5 | Parser con `split` + excepción propia + contenedor + inserción | `contenidosPOOExamen/03-06`, libro cap. 12 |
 | 6 | Exámenes cronometrados (2 h) en papel, del más antiguo al más reciente | `../practiceExams/` |
@@ -29,7 +29,6 @@ Complementa:
 - Comparar `String` con `==`.
 - Olvidar `break` en un `switch` clásico.
 - Hacer `nextInt()` seguido de `nextLine()` sin vaciar el buffer.
-- Traspuesta: calcularla y después **mostrar la original** (le pasa a la solución oficial del extra. 23/24, `mostrarMatriz(matriz)`).
 - No comprobar "primero ejecuta la opción 1" antes de las demás opciones del menú.
 - En `split`, no escapar `|` o `.`.
 - `compareTo` con `double` hecho con resta y *cast* a `int`.
@@ -56,7 +55,7 @@ Simulacros completos con formato de examen, salida esperada, solución (plegada)
 Empieza por el 6 y el 7, que salen de la Sesión 10:
 
 - [Simulacro 6: ordinario en Java](../practiceExams/Simulacro_06_Java_Sesion10_Ordinario.md): `CodigosApp` (array incompleto) + citas médicas con `Agenda` y `CitaParser`. **El más parecido a la predicción.**
-- [Simulacro 7: extraordinario en Java](../practiceExams/Simulacro_07_Java_Sesion10_Extraordinario.md): simétrica y producto de matrices + citas con herencia y polimorfismo.
-- [Simulacro 1: convocatoria ordinaria](../practiceExams/Simulacro_01_Ordinario.md): `BuscadorApp` (validar orden, eliminar duplicados, búsqueda binaria) + biblioteca (`Libro`, `Comparable` doble, parser con `FormatoLibroException`, inserción).
-- [Simulacro 2: convocatoria extraordinaria](../practiceExams/Simulacro_02_Extraordinario.md): `TemperaturasApp` (matriz de reales, medias por columna, rachas) + liga de fútbol (`Comparable` triple, parser con `ResultadoInvalidoException`, burbuja).
+- [Simulacro 7: extraordinario en Java](../practiceExams/Simulacro_07_Java_Sesion10_Extraordinario.md): columna de suma mayor y multiplicación de matrices + citas con herencia y polimorfismo.
+- [Simulacro 1: convocatoria ordinaria](../practiceExams/Simulacro_01_Ordinario.md): `BuscadorApp` (validar orden, moda, búsqueda binaria) + biblioteca (`Libro`, `Comparable` doble, parser con `FormatoLibroException`, inserción).
+- [Simulacro 2: convocatoria extraordinaria](../practiceExams/Simulacro_02_Extraordinario.md): `TemperaturasApp` (matriz de reales, medias por columna, desviación estándar) + liga de fútbol (`Comparable` triple, parser con `ResultadoInvalidoException`, burbuja).
 - Simulacros [3](../practiceExams/Simulacro_03_Python_Ordinario.md), [4](../practiceExams/Simulacro_04_Python_Extraordinario.md) y [5](../practiceExams/Simulacro_05_Python_TablaDecision.md), en Python: basta con el ejercicio 1, porque la POO en Python no entra.

@@ -12,11 +12,11 @@ Operaciones con matrices, recorridos con dos bucles anidados y colores ANSI en c
 ```
 suma:           C[i][j] = A[i][j] + B[i][j]
 producto:       C[i][j] = Σk A[i][k] * B[k][j]      (columnas de A == filas de B)
-traspuesta:     T[i][j] = M[j][i]
-diag. princ.:   M[i][i]
+escalar:        C[i][j] = k * A[i][j]
+diag. princ.:   M[i][i]                              (sesión 06)
 diag. secund.:  M[i][n-1-i]
+rotar 90° izq:  R[cols-1-j][i]  = M[i][j]
 rotar 90° dcha: R[j][filas-1-i] = M[i][j]   (R tiene columnas×filas)
-triang. inf.:   mostrar M[i][j] si i >= j, si no 0
 ```
 
 ## Recordatorio

@@ -3,9 +3,9 @@
 **Introducción a la Programación, Simulacro estilo UAL, Duración: 2 horas, Sin apuntes ni ordenador**
 
 Sigue el esquema de siempre: **Ejercicio 1 (5 puntos): matrices** y **Ejercicio 2 (5 puntos): POO**.
-Está basado en los extraordinarios 24/25 (matriz de reales con `printf`, media por fila, las 2 mejores por columna) y
-25/26 (matriz aleatoria + parser con excepción propia), y añade lo que todavía no ha caído: **recorrer por columnas**,
-**detectar rachas** en una fila, **criterio triple** en `compareTo` y **ordenación por burbuja**.
+Está basado en los extraordinarios 24/25 (matriz de reales con `printf` y medias) y
+25/26 (matriz aleatoria + parser con excepción propia), y añade lo que todavía no ha caído: **recorrer por columnas** (sesión 06),
+**desviación estándar** (sesiones 04 y 06), **criterio triple** en `compareTo` y **ordenación por burbuja**.
 
 > Hazlo primero en papel y cronometrado. Las soluciones están al final de cada ejercicio, plegadas.
 
@@ -22,7 +22,7 @@ Las opciones 2 y 3 solo se pueden ejecutar si antes se ha ejecutado la opción 1
 --- Menú principal ---
 1. Generar temperaturas
 2. Media de cada día de la semana
-3. Detectar olas de calor
+3. Semana más estable
 4. Salir
 Elige una opción:
 ```
@@ -54,15 +54,14 @@ Sáb: 26,2 ºC
 Dom: 33,3 ºC
 ```
 
-**4. (2 puntos)** *Detectar olas de calor.* Una **ola de calor** son **3 o más días seguidos** de la misma semana por encima
-de **35 ºC**. Para cada semana que tenga alguna, muestra la duración de la ola **más larga** y el día en que empieza.
-Si ninguna semana tiene, muestra un mensaje.
+**4. (2 puntos)** *Semana más estable.* Calcula la media y la **desviación estándar** de cada semana, `√(Σ(x - media)² / n)`, y muestra cuál es la más estable, la de desviación menor. Usa un método que reciba **una fila** (`double[]`).
 ```
 Elige una opción: 3
-Semana 1: ola de calor de 3 días desde el Mar.
-Semana 2: ola de calor de 4 días desde el Jue.
+Semana 1: media 29,5 ºC, desviación 7,5
+Semana 2: media 33,4 ºC, desviación 6,0
+Semana 3: media 30,6 ºC, desviación 6,7
+La más estable es la semana 2.
 ```
-*(Ejemplo con la semana 1 = `30 36 37 38 30 36 36` y la semana 2 = `36 36 20 36 36 36 36`.)*
 
 <details>
 <summary>Ver solución del ejercicio 1</summary>
@@ -82,7 +81,7 @@ public class TemperaturasApp {
             System.out.println("--- Menú principal ---");
             System.out.println("1. Generar temperaturas");
             System.out.println("2. Media de cada día de la semana");
-            System.out.println("3. Detectar olas de calor");
+            System.out.println("3. Semana más estable");
             System.out.println("4. Salir");
             System.out.print("Elige una opción: ");
             opcion = sc.nextInt();
@@ -103,7 +102,7 @@ public class TemperaturasApp {
                     break;
                 case 3:
                     if (temp == null) System.out.println("Primero debe ejecutar la opción 1.");
-                    else detectarOlasDeCalor(temp);
+                    else semanaMasEstable(temp);
                     break;
                 case 4:
                     System.out.println("Saliendo...");
@@ -144,27 +143,32 @@ public class TemperaturasApp {
         }
     }
 
-    // Racha más larga de días > 35 en cada fila.
-    public static void detectarOlasDeCalor(double[][] t) {
-        boolean alguna = false;
+    // Reciben una fila de la matriz: t[i] es un double[]
+    public static double calcularMedia(double[] v) {
+        double suma = 0;
+        for (int i = 0; i < v.length; i++) suma += v[i];
+        return suma / v.length;
+    }
+
+    public static double calcularDesviacion(double[] v, double media) {
+        double suma = 0;
+        for (int i = 0; i < v.length; i++) suma += (v[i] - media) * (v[i] - media);
+        return Math.sqrt(suma / v.length);
+    }
+
+    public static void semanaMasEstable(double[][] t) {
+        int mejor = 0;
+        double menor = 0;
         for (int i = 0; i < t.length; i++) {
-            int racha = 0, inicio = -1, mejorRacha = 0, mejorInicio = -1;
-            for (int j = 0; j < t[i].length; j++) {
-                if (t[i][j] > 35) {
-                    if (racha == 0) inicio = j;      // empieza una racha nueva
-                    racha++;
-                    if (racha > mejorRacha) { mejorRacha = racha; mejorInicio = inicio; }
-                } else {
-                    racha = 0;                       // se corta la racha
-                }
-            }
-            if (mejorRacha >= 3) {
-                System.out.printf("Semana %d: ola de calor de %d días desde el %s.%n",
-                        i + 1, mejorRacha, DIAS[mejorInicio]);
-                alguna = true;
+            double media = calcularMedia(t[i]);
+            double desv = calcularDesviacion(t[i], media);
+            System.out.printf("Semana %d: media %.1f ºC, desviación %.1f%n", i + 1, media, desv);
+            if (i == 0 || desv < menor) {                // la primera siempre inicializa el mínimo
+                menor = desv;
+                mejor = i;
             }
         }
-        if (!alguna) System.out.println("No hay ninguna ola de calor.");
+        System.out.println("La más estable es la semana " + (mejor + 1) + ".");
     }
 }
 ```
@@ -173,7 +177,7 @@ public class TemperaturasApp {
 - 1: menú y control "primero la opción 1".
 - 2: validación `do-while`, fórmula del aleatorio real, `printf("%6.1f")` y cabecera.
 - 3: recorrido por columnas y división entre el número de **filas**.
-- 4: contador de racha que se reinicia, guardar el inicio y la racha máxima, mensaje si no hay ninguna.
+- 4: pasar la fila `t[i]` a un método, dividir entre `n` antes de la raíz e inicializar el mínimo con la primera semana.
 
 </details>
 

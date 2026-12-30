@@ -8,7 +8,7 @@ Mismo esquema que el examen de Java: **Ejercicio 1 (5 puntos): arrays** y **Ejer
 Python es nuevo en IP2027 y no ha salido en ningún examen; este simulacro es para no ir a ciegas si aparece.
 Se centra en lo que la [predicción para 26/27](../resumeOfContentAndFormulas/ipCollegeClass/Analisis_Examenes_IP.md) ve más probable y aún no ha caído:
 - Ejercicio 1: **estadística de un array con moda** (sesiones 04 y 06).
-- Ejercicio 2: **citas médicas** (sesiones 08 y 09) con **parser y excepción propia**, el escenario 1 de la predicción.
+- Ejercicio 2: **citas médicas** (sesiones 08 y 09) con **parser y excepción propia**.
 
 **Normas**, como en el examen de Java: nada de `sort`, `sorted`, `sum`, `max`, `min`, `statistics`, `collections` ni diccionarios. Las listas se usan como arrays: se crean con su tamaño (`[0] * n`) y se recorren con índices o con `for`.
 

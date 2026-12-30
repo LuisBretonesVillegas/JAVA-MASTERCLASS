@@ -205,7 +205,7 @@ const PREP = "preparationIntroductionToProgramingExam/";
 const AREAS = [
   {id:"teoria",    name:"Teoría",           desc:"Un resumen por cada tema de teoría de IP2027 (temas 01-06)."},
   {id:"practicas", name:"Prácticas",        desc:"Un resumen por cada sesión de prácticas de IP2027 (sesiones 01-10), con firmas, fórmulas y patrones."},
-  {id:"examen",    name:"Examen",           desc:"El patrón de los exámenes de IP y las fichas de POO que caen, con dónde se ven en clase."},
+  {id:"examen",    name:"Examen",           desc:"Lo que puede caer este año, solo con contenido de las prácticas, y las fichas de POO."},
   {id:"simulacros",name:"Simulacros",       desc:"Exámenes completos de práctica con el formato de la UAL, salida esperada y solución plegada. Empieza por el 6."},
   {id:"udemy",     name:"Extra Udemy",    desc:"Apoyo: resumen y ejercicios del curso Java Masterclass (secciones 05 a 09), filtrables por tipo."},
   {id:"liang",     name:"Extra Liang",    desc:"Apoyo: ejercicios resueltos del libro de Liang, por capítulo y filtrables por prioridad y dificultad."},
@@ -350,7 +350,7 @@ async function render(keepScroll){
 function renderHome(){
   const find = re => docs.find(d=>re.test(d.key));
   const steps = [
-    [find(/Analisis_Examenes/), "Qué cae siempre, cómo se reparten los 10 puntos y la predicción para 26/27."],
+    [find(/Analisis_Examenes/), "Qué puede caer este año, con los candidatos estrella y el orden de estudio."],
     [find(/teoria\/Tema05/), "Teoría de clases y objetos, herencia, interfaces y excepciones."],
     [find(/practicas\/Sesion10/), "Agenda con array incompleto, polimorfismo y parser de citas. Lo más parecido al ejercicio 2."],
     [find(/Simulacro_06/), "La Sesión 10 convertida en examen ordinario. 2 horas."],

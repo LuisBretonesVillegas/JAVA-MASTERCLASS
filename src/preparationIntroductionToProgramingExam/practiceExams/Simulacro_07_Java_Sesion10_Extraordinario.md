@@ -3,7 +3,7 @@
 **Introducción a la Programación, Simulacro en Java, Duración: 2 horas, Sin apuntes ni ordenador**
 
 La otra mitad de la [Sesión 10](../resumeOfContentAndFormulas/ipCollegeClass/practicas/Sesion10.md): lo que el [Simulacro 6](Simulacro_06_Java_Sesion10_Ordinario.md) deja fuera. Hazlo también si solo vas al ordinario, porque la herencia puede caer en cualquiera de las dos convocatorias.
-- Ejercicio 1: **matriz simétrica** y **producto de matrices** (Tema 6, aún no han caído).
+- Ejercicio 1: **columna de suma mayor** y **multiplicación de matrices** (sesiones 05 y 06, aún no han caído).
 - Ejercicio 2: **citas con herencia**, clase abstracta, polimorfismo y un parser que crea el subtipo según la línea.
 
 > Hazlo primero en papel y cronometrado. Las soluciones están al final de cada ejercicio, plegadas.
@@ -12,42 +12,47 @@ La otra mitad de la [Sesión 10](../resumeOfContentAndFormulas/ipCollegeClass/pr
 
 ## Ejercicio 1 (5 puntos)
 
-Escribe un programa **`MatricesApp`** que trabaje con una matriz cuadrada de enteros, con métodos estáticos.
+Escribe un programa **`MatricesApp`** que trabaje con dos matrices cuadradas de enteros, **A** y **B**, con métodos estáticos.
 
 **1. (1 punto)** Menú. Las opciones 2 y 3 necesitan haber ejecutado antes la opción 1.
 ```
 --- Menú principal ---
-1. Generar matriz aleatoria
-2. Comprobar simetría
-3. Producto por la traspuesta
+1. Generar matrices A y B
+2. Columna de suma mayor de A
+3. Multiplicar A x B
 4. Salir
 Elige una opción:
 ```
 
-**2. (1 punto)** *Generar.* Pide el tamaño N, entre **2 y 6**, y genera una matriz N×N con enteros aleatorios en **[-5, 5]**. La muestra con `printf` en columnas alineadas.
+**2. (1 punto)** *Generar.* Pide el tamaño N, entre **2 y 6**, y genera dos matrices N×N con enteros aleatorios en **[-5, 5]**. Las muestra con `printf` en columnas alineadas.
 ```
 Elige una opción: 1
-Tamaño de la matriz cuadrada (2-6): 1
+Tamaño de las matrices (2-6): 1
 El tamaño debe estar entre 2 y 6.
-Tamaño de la matriz cuadrada (2-6): 3
+Tamaño de las matrices (2-6): 3
+Matriz A:
     1    2    0
    -3    4    5
     2   -1    3
+Matriz B:
+    2    0    1
+    1   -1    3
+    0    4   -2
 ```
 
-**3. (1 punto)** *Simetría.* Una matriz es simétrica si `m[i][j] == m[j][i]` para todo `i`, `j`. Escribe `esSimetrica(int[][])`, que deja de comprobar en cuanto encuentra una diferencia.
+**3. (1 punto)** *Columna de suma mayor.* Escribe `int[] sumaColumnas(int[][])`, que devuelve un array con la suma de cada columna, y úsalo para mostrar la columna de suma mayor. Si hay empate, la primera.
 ```
 Elige una opción: 2
-La matriz no es simétrica.
+La columna de suma mayor es la 3, con un total de 8.
 ```
 
-**4. (2 puntos)** *Producto por la traspuesta.* Calcula la traspuesta de A y el producto **C = A × Aᵀ**, con `C[i][j] = Σk A[i][k] * B[k][j]`. Muestra C y comprueba si es simétrica (debe serlo siempre: te sirve para saber si lo has hecho bien).
+**4. (2 puntos)** *Multiplicar.* Calcula y muestra C = A × B, con `C[i][j] = Σk A[i][k] * B[k][j]`. El método debe servir también para matrices no cuadradas y lanzar `IllegalArgumentException` si las columnas de la primera no coinciden con las filas de la segunda.
 ```
 Elige una opción: 3
-    5    5    0
-    5   50    5
-    0    5   14
-El producto es simétrico.
+A x B:
+    4   -2    7
+   -2   16   -1
+    3   13   -7
 ```
 
 <details>
@@ -60,32 +65,31 @@ public class MatricesApp {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int[][] a = null;
+        int[][] a = null, b = null;
         int opcion;
         do {
             System.out.println("--- Menú principal ---");
-            System.out.println("1. Generar matriz aleatoria");
-            System.out.println("2. Comprobar simetría");
-            System.out.println("3. Producto por la traspuesta");
+            System.out.println("1. Generar matrices A y B");
+            System.out.println("2. Columna de suma mayor de A");
+            System.out.println("3. Multiplicar A x B");
             System.out.println("4. Salir");
             System.out.print("Elige una opción: ");
             opcion = sc.nextInt();
             switch (opcion) {
                 case 1:
-                    a = generar(sc);
-                    mostrar(a);
+                    int n = leerTamano(sc);
+                    a = generar(n);
+                    b = generar(n);
+                    mostrar("Matriz A:", a);
+                    mostrar("Matriz B:", b);
                     break;
                 case 2:
                     if (a == null) System.out.println("Primero debe ejecutar la opción 1.");
-                    else System.out.println(esSimetrica(a) ? "La matriz es simétrica." : "La matriz no es simétrica.");
+                    else mostrarColumnaMayor(a);
                     break;
                 case 3:
                     if (a == null) System.out.println("Primero debe ejecutar la opción 1.");
-                    else {
-                        int[][] p = producto(a, traspuesta(a));
-                        mostrar(p);
-                        System.out.println(esSimetrica(p) ? "El producto es simétrico." : "El producto no es simétrico.");
-                    }
+                    else mostrar("A x B:", multiplicacionMatrices(a, b));
                     break;
                 case 4:
                     System.out.println("Saliendo...");
@@ -97,13 +101,17 @@ public class MatricesApp {
         sc.close();
     }
 
-    public static int[][] generar(Scanner sc) {
+    public static int leerTamano(Scanner sc) {
         int n;
         do {
-            System.out.print("Tamaño de la matriz cuadrada (2-6): ");
+            System.out.print("Tamaño de las matrices (2-6): ");
             n = sc.nextInt();
             if (n < 2 || n > 6) System.out.println("El tamaño debe estar entre 2 y 6.");
         } while (n < 2 || n > 6);
+        return n;
+    }
+
+    public static int[][] generar(int n) {
         int[][] m = new int[n][n];
         for (int i = 0; i < n; i++)
             for (int j = 0; j < n; j++)
@@ -111,30 +119,34 @@ public class MatricesApp {
         return m;
     }
 
-    public static void mostrar(int[][] m) {
+    public static void mostrar(String titulo, int[][] m) {
+        System.out.println(titulo);
         for (int i = 0; i < m.length; i++) {
             for (int j = 0; j < m[i].length; j++) System.out.printf("%5d", m[i][j]);
             System.out.println();
         }
     }
 
-    // Basta comparar la triangular superior con la inferior.
-    public static boolean esSimetrica(int[][] m) {
-        for (int i = 0; i < m.length - 1; i++)
-            for (int j = i + 1; j < m.length; j++)
-                if (m[i][j] != m[j][i]) return false;
-        return true;
+    public static int[] sumaColumnas(int[][] m) {
+        int[] suma = new int[m[0].length];                    // una posición por columna
+        for (int j = 0; j < m[0].length; j++)
+            for (int i = 0; i < m.length; i++)
+                suma[j] += m[i][j];
+        return suma;
     }
 
-    public static int[][] traspuesta(int[][] m) {
-        int[][] t = new int[m[0].length][m.length];
-        for (int i = 0; i < m.length; i++)
-            for (int j = 0; j < m[i].length; j++)
-                t[j][i] = m[i][j];
-        return t;
+    public static void mostrarColumnaMayor(int[][] m) {
+        int[] suma = sumaColumnas(m);
+        int mayor = 0;                                        // posición, no valor
+        for (int j = 1; j < suma.length; j++)
+            if (suma[j] > suma[mayor]) mayor = j;
+        System.out.println("La columna de suma mayor es la " + (mayor + 1)
+                + ", con un total de " + suma[mayor] + ".");
     }
 
-    public static int[][] producto(int[][] a, int[][] b) {
+    public static int[][] multiplicacionMatrices(int[][] a, int[][] b) {
+        if (a[0].length != b.length)
+            throw new IllegalArgumentException("Dimensiones incompatibles.");
         int[][] c = new int[a.length][b[0].length];
         for (int i = 0; i < a.length; i++)
             for (int j = 0; j < b[0].length; j++)
@@ -147,9 +159,9 @@ public class MatricesApp {
 
 **Lo que se corrige**
 - Aleatorio en `[-5, 5]`: hay **11** valores, `(int) (Math.random() * 11) - 5`.
-- Simetría: `j` empieza en `i + 1`. Devolver `true` solo **después** de los dos bucles.
-- Producto: tres bucles y acumular en `c[i][j]`. El resultado tiene las filas de A y las columnas de B.
-- La traspuesta se guarda en una matriz **nueva**; si la escribes sobre la original, pisas datos.
+- `sumaColumnas`: el array tiene `m[0].length` posiciones y el bucle externo recorre columnas.
+- La suma mayor puede ser negativa: compara con `suma[0]`, no con 0.
+- Multiplicación: tres bucles y acumular en `c[i][j]`. El resultado tiene las filas de A y las columnas de B.
 
 </details>
 

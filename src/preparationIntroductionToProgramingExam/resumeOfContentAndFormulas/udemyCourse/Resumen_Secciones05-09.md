@@ -121,7 +121,7 @@ c.startEngine();                // se ejecuta el método de Ford (enlace dinámi
 | Tema del examen | ¿Cubierto en las secciones 05-09? |
 |---|---|
 | Menús `do-while` + `switch` | Parcial (aquí no hay menús) |
-| Arrays 1D y algoritmos (mezcla lineal, Fisher-Yates) | Básico |
+| Arrays 1D y algoritmos (mezcla lineal, moda, búsqueda binaria) | Básico |
 | **Matrices 2D** | No (ver `ipCollegeClass`) |
 | Clases, constructores, herencia | Sí |
 | `toString`, `equals`, `compareTo` / `Comparable` | No (ver `ipCollegeClass/contenidosPOOExamen`) |

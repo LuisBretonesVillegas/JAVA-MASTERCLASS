@@ -1,25 +1,25 @@
 # 6. Algoritmos que se piden sobre arrays (de enteros o de objetos)
 
-El apartado de más puntos (2-2,5) de cada ejercicio suele ser uno de estos algoritmos.
+Solo los algoritmos que están en las **prácticas de este curso**. El apartado de más puntos (2 a 2,5) de cada ejercicio suele ser uno de ellos.
 
-## Ordenación por inserción (24/25 extra., 25/26 ord., D'Hondt 23/24)
+## Ordenación por inserción (sesiones 09 y 10)
 ```java
 for (int i = 1; i < n; i++) {
-    Cancion aux = v[i];
+    CitaMedica aux = v[i];
     int j = i - 1;
     while (j >= 0 && v[j].compareTo(aux) > 0) { v[j + 1] = v[j]; j--; }
     v[j + 1] = aux;
 }
 ```
 
-## Burbuja (alternativa permitida en 25/26)
+## Burbuja (sesión 09)
 ```java
 for (int i = 0; i < n - 1; i++)
     for (int j = 0; j < n - 1 - i; j++)
         if (v[j].compareTo(v[j + 1]) > 0) { var t = v[j]; v[j] = v[j + 1]; v[j + 1] = t; }
 ```
 
-## Selección
+## Selección (sesión 09)
 ```java
 for (int i = 0; i < n - 1; i++) {
     int min = i;
@@ -28,38 +28,31 @@ for (int i = 0; i < n - 1; i++) {
 }
 ```
 
-## Fisher-Yates: barajar o aleatorizar (24/25 extra. y 25/26 ord.)
-"Recorrer desde la última hasta la primera e intercambiar con una posición aleatoria anterior o igual"
+## Array incompleto: eliminar compactando (sesión 10)
 ```java
-Random r = new Random();
-for (int i = v.length - 1; i > 0; i--) {
-    int j = r.nextInt(i + 1);          // 0..i   (o (int)(Math.random()*(i+1)))
-    int t = v[i]; v[i] = v[j]; v[j] = t;
+for (int i = 0; i < contador; i++) {
+    if (v[i].getIdentificador() == id) {
+        for (int j = i; j < contador - 1; j++) v[j] = v[j + 1];
+        v[contador - 1] = null;
+        contador--;
+        return true;
+    }
 }
-```
-**Ojo:** para mostrar "original" y "aleatorizado", **copiar antes** el array: `int[] copia = v.clone();`.
-
-## Cortar la baraja (24/25 ord.): intercambiar los bloques [0,k) y [k,n)
-```java
-int k = r.nextInt(n - 1) + 1;          // 1..n-1
-Carta[] nuevo = new Carta[n];
-int p = 0;
-for (int i = k; i < n; i++) nuevo[p++] = cartas[i];
-for (int i = 0; i < k; i++) nuevo[p++] = cartas[i];
-cartas = nuevo;
+return false;
 ```
 
-## Sorteo aleatorio sin repetidos con una condición (23/24 extra.)
+## Moda (sesiones 04 y 06)
 ```java
-Ciudadano elegido = null;
-while (elegido == null) {
-    Ciudadano c = censo[r.nextInt(censo.length)];
-    if (c != presidente && c != vocal1 && cumpleRequisitos(c)) elegido = c;
+int moda = v[0], maxVeces = 0;
+for (int i = 0; i < v.length; i++) {
+    int veces = 0;
+    for (int j = 0; j < v.length; j++) if (v[j] == v[i]) veces++;
+    if (veces > maxVeces) { maxVeces = veces; moda = v[i]; }
 }
+// maxVeces == 1: no hay moda
 ```
-(Alternativa: barajar con Fisher-Yates y coger los 3 primeros que cumplan la condición.)
 
-## Mezcla lineal de 2 arrays ordenados (23/24 ord.)
+## Mezcla lineal de 2 arrays ordenados (sesión 04)
 ```java
 int[] r = new int[a.length + b.length];
 int i = 0, j = 0, k = 0;
@@ -68,7 +61,7 @@ while (i < a.length) r[k++] = a[i++];
 while (j < b.length) r[k++] = b[j++];
 ```
 
-## Búsqueda lineal y binaria (dadas en la sesión 09 de 2025 y 2026, todavía no han caído → candidato)
+## Búsqueda binaria (sesión 09)
 ```java
 static int binaria(int[] v, int x) {           // v ORDENADO
     int ini = 0, fin = v.length - 1;
@@ -82,15 +75,19 @@ static int binaria(int[] v, int x) {           // v ORDENADO
 // Con objetos: v[mid].compareTo(clave) en lugar de < y ==
 ```
 
-## Reparto D'Hondt (23/24 ord.)
-Repetir tantas veces como escaños: ordenar por `votosEnReparto`, dar 1 escaño al último (el mayor) y
-recalcular su `votosEnReparto = votosObtenidos / (diputados + 1)`.
-
-## Las 2 mejores de una columna (24/25 extra.)
+## Matrices (sesiones 05 y 06)
 ```java
-int p1 = -1, p2 = -1;
-for (int f = 0; f < m.length; f++) {
-    if (p1 == -1 || m[f][c] > m[p1][c]) { p2 = p1; p1 = f; }
-    else if (p2 == -1 || m[f][c] > m[p2][c]) p2 = f;
-}
+// multiplicación: a[0].length == b.length
+for (int i = 0; i < a.length; i++)
+    for (int j = 0; j < b[0].length; j++)
+        for (int k = 0; k < b.length; k++) c[i][j] += a[i][k] * b[k][j];
+
+// suma de columnas
+int[] suma = new int[m[0].length];
+for (int j = 0; j < m[0].length; j++)
+    for (int i = 0; i < m.length; i++) suma[j] += m[i][j];
+
+// rotar 90 grados: r es nueva, de columnas x filas
+r[cols - 1 - j][i] = m[i][j];     // izquierda
+r[j][filas - 1 - i] = m[i][j];    // derecha
 ```

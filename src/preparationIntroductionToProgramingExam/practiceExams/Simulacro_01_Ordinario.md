@@ -4,7 +4,7 @@
 
 Sigue el esquema de siempre: **Ejercicio 1 (5 puntos): arrays** y **Ejercicio 2 (5 puntos): POO**.
 Está basado en lo que ha caído en los ordinarios 23/24 (validar orden + mezcla lineal) y 25/26
-(parser + `ParseException` + ordenación), con algoritmos que aún no han salido: **eliminar duplicados** y **búsqueda binaria**.
+(parser + `ParseException` + ordenación), con dos algoritmos de las prácticas que aún no han salido: **moda** (sesiones 04 y 06) y **búsqueda binaria** (sesión 09).
 
 > Hazlo primero en papel y cronometrado. Las soluciones están al final de cada ejercicio, plegadas.
 
@@ -21,7 +21,7 @@ Tras cada opción se vuelve a mostrar el menú.
 ```
 --- Menú principal ---
 1. Lectura y validación de datos
-2. Eliminar duplicados
+2. Moda
 3. Búsqueda binaria
 4. Salir
 Elige una opción:
@@ -46,20 +46,18 @@ Valor 6: 12
 Array leído y validado correctamente.
 ```
 
-**3. (1 punto)** *Eliminar duplicados.* Muestra el array original y crea un **array nuevo, del tamaño justo**, sin elementos
-repetidos. Ese nuevo array pasa a ser el array con el que trabaja el programa.
+**3. (1 punto)** *Moda.* Muestra el valor que más se repite y cuántas veces aparece. Si hay empate, el menor. Si ningún valor se repite, no hay moda.
 ```
 Elige una opción: 2
-Array original: -3 2 2 7 7 12
-Sin duplicados: -3 2 7 12
+Moda: 2 (aparece 2 veces)
 ```
 
 **4. (1,5 puntos)** *Búsqueda binaria.* Pide un valor y búscalo con el algoritmo de **búsqueda binaria** (no vale la búsqueda lineal).
-Muestra la posición en la que está o un mensaje si no está.
+Muestra la posición en la que está (si se repite, vale cualquiera de ellas) o un mensaje si no está.
 ```
 Elige una opción: 3
 Valor a buscar: 7
-Encontrado en la posición 2.
+Encontrado en la posición 4.
 Elige una opción: 3
 Valor a buscar: 5
 El valor 5 no está en el array.
@@ -80,7 +78,7 @@ public class BuscadorApp {
         do {
             System.out.println("--- Menú principal ---");
             System.out.println("1. Lectura y validación de datos");
-            System.out.println("2. Eliminar duplicados");
+            System.out.println("2. Moda");
             System.out.println("3. Búsqueda binaria");
             System.out.println("4. Salir");
             System.out.print("Elige una opción: ");
@@ -94,11 +92,7 @@ public class BuscadorApp {
                     if (datos == null) {
                         System.out.println("Primero debe ejecutar la opción 1.");
                     } else {
-                        System.out.print("Array original: ");
-                        mostrar(datos);
-                        datos = eliminarDuplicados(datos);
-                        System.out.print("Sin duplicados: ");
-                        mostrar(datos);
+                        mostrarModa(datos);
                     }
                     break;
                 case 3:
@@ -144,19 +138,19 @@ public class BuscadorApp {
         return v;
     }
 
-    // Como el array está ordenado, los repetidos están siempre juntos.
-    public static int[] eliminarDuplicados(int[] v) {
-        int[] aux = new int[v.length];
-        int k = 0;
+    public static void mostrarModa(int[] v) {
+        int moda = v[0], maxVeces = 0;
         for (int i = 0; i < v.length; i++) {
-            if (i == 0 || v[i] != v[i - 1]) {
-                aux[k] = v[i];
-                k++;
+            int veces = 0;
+            for (int j = 0; j < v.length; j++)          // contar apariciones de v[i]
+                if (v[j] == v[i]) veces++;
+            if (veces > maxVeces) {                     // con > se queda el primero: el menor
+                maxVeces = veces;
+                moda = v[i];
             }
         }
-        int[] resultado = new int[k];                   // array del tamaño justo
-        for (int i = 0; i < k; i++) resultado[i] = aux[i];
-        return resultado;
+        if (maxVeces == 1) System.out.println("No hay moda.");
+        else System.out.println("Moda: " + moda + " (aparece " + maxVeces + " veces)");
     }
 
     public static int busquedaBinaria(int[] v, int x) {
@@ -170,17 +164,13 @@ public class BuscadorApp {
         return -1;
     }
 
-    public static void mostrar(int[] v) {
-        for (int i = 0; i < v.length; i++) System.out.print(v[i] + " ");
-        System.out.println();
-    }
 }
 ```
 
 **Criterios de corrección orientativos**
 - 1: menú en `do-while` + `switch`, opción por defecto y control "primero la opción 1".
 - 2: validar tamaño, rango y orden; volver a pedir la **misma** posición (`i--`).
-- 3: aprovechar que está ordenado (comparar con el anterior); array nuevo de tamaño `k`.
+- 3: contar con doble bucle, guardar la frecuencia máxima y tratar el caso sin moda.
 - 4: `ini`, `fin`, `medio`; condición `ini <= fin`; devolver `-1` si no está.
 
 </details>

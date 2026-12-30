@@ -6,8 +6,8 @@
 
 Mismo esquema que el examen de Java: **Ejercicio 1 (5 puntos): matrices** y **Ejercicio 2 (5 puntos): POO**.
 Se centra en lo que la [predicción para 26/27](../resumeOfContentAndFormulas/ipCollegeClass/Analisis_Examenes_IP.md) ve más probable para un extraordinario y aún no ha caído:
-- Ejercicio 1: **multiplicación de matrices** y **matriz simétrica** (sesiones 05 y 06, Tema 6).
-- Ejercicio 2: **citas médicas con herencia**, clase abstracta, polimorfismo y un **parser que crea el subtipo según la línea** (escenario 3 de la predicción, como la sesión 10 de 25/26).
+- Ejercicio 1: **multiplicación de matrices** y **rotar 90º a la izquierda** (sesiones 05 y 06).
+- Ejercicio 2: **citas médicas con herencia**, clase abstracta, polimorfismo y un **parser que crea el subtipo según la línea** (como la sesión 10).
 
 **Normas**: nada de `numpy`, `sort`, `sorted`, `sum`, `max`, `min` ni diccionarios. Las matrices son listas de listas creadas con su tamaño.
 
@@ -24,7 +24,7 @@ Escribe un programa **`matrices_app.py`** que trabaje con dos matrices cuadradas
 --- Menú principal ---
 1. Generar matrices A y B
 2. Producto A x B
-3. Simetría de A
+3. Rotar A a la izquierda
 4. Salir
 Elige una opción:
 ```
@@ -54,15 +54,13 @@ A x B:
    16  -34   16
 ```
 
-**4. (1,5 puntos)** *Simetría.* Una matriz es simétrica si `m[i][j] == m[j][i]` para todo i, j. Comprueba si A lo es **recorriendo solo la parte de encima de la diagonal** y parando en cuanto falle. Si no lo es, construye `S = A + Aᵀ` (`S[i][j] = A[i][j] + A[j][i]`), muéstrala y comprueba con la misma función que S sí es simétrica.
+**4. (1,5 puntos)** *Rotar a la izquierda.* Devuelve una matriz **nueva** con A girada 90º a la izquierda, sin modificar A. La función debe servir también para matrices no cuadradas.
 ```
 Elige una opción: 3
-A no es simétrica.
-S = A + A^T:
-    8   -3    1
-   -3    2    8
-    1    8    2
-¿S es simétrica? Sí
+A rotada a la izquierda:
+   -3    4    1
+   -1    1    4
+    4   -2    4
 ```
 
 <details>
@@ -107,21 +105,14 @@ def multiplicar(a, b):
     return c
 
 
-def es_simetrica(m):
-    for i in range(len(m) - 1):
-        for j in range(i + 1, len(m)):
-            if m[i][j] != m[j][i]:
-                return False
-    return True
-
-
-def simetrizar(m):
-    n = len(m)
-    s = [[0] * n for _ in range(n)]
-    for i in range(n):
-        for j in range(n):
-            s[i][j] = m[i][j] + m[j][i]
-    return s
+def rotar_izquierda(m):
+    filas = len(m)
+    cols = len(m[0])
+    r = [[0] * filas for _ in range(cols)]      # filas y columnas cambiadas
+    for i in range(filas):
+        for j in range(cols):
+            r[cols - 1 - j][i] = m[i][j]
+    return r
 
 
 def main():
@@ -131,7 +122,7 @@ def main():
         print("--- Menú principal ---")
         print("1. Generar matrices A y B")
         print("2. Producto A x B")
-        print("3. Simetría de A")
+        print("3. Rotar A a la izquierda")
         print("4. Salir")
         opcion = leer_entero("Elige una opción: ")
         if opcion == 1:
@@ -148,13 +139,7 @@ def main():
         elif opcion == 2:
             mostrar_matriz("A x B:", multiplicar(a, b))
         elif opcion == 3:
-            if es_simetrica(a):
-                print("A es simétrica.")
-            else:
-                print("A no es simétrica.")
-                s = simetrizar(a)
-                mostrar_matriz("S = A + A^T:", s)
-                print("¿S es simétrica?", "Sí" if es_simetrica(s) else "No")
+            mostrar_matriz("A rotada a la izquierda:", rotar_izquierda(a))
         elif opcion == 4:
             print("¡Hasta luego!")
         else:
@@ -169,7 +154,7 @@ if __name__ == "__main__":
 - 1.1: menú, control de «primero la opción 1» y lectura con `try/except ValueError`.
 - 1.2: validar N en `[2, 6]`, `random.randint(-5, 5)` (incluye los extremos) y crear cada fila nueva: `[[0] * n for _ in range(n)]`, **no** `[[0] * n] * n`, que repite la misma fila.
 - 1.3: triple bucle y dimensiones correctas: `len(a)` filas, `len(b[0])` columnas y `len(b)` sumandos.
-- 1.4: `j` empieza en `i + 1`, se para al primer fallo y se reutiliza la función para S.
+- 1.4: matriz nueva de `cols × filas` y el índice `cols - 1 - j`: la última columna pasa a ser la primera fila.
 
 </details>
 
