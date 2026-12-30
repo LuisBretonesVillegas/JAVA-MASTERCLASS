@@ -2,6 +2,8 @@
 
 **Introducción a la Programación, Simulacro en Python, Duración: 2 horas, Sin apuntes ni ordenador**
 
+> **Aviso (30/12/2026):** los profesores han dejado claro que la POO en Python no se trabaja (guion de la Sesión 08 y chuleta oficial). Haz aquí solo el ejercicio 1; para el 2, usa los simulacros [6](Simulacro_06_Java_Sesion10_Ordinario.md) y [7](Simulacro_07_Java_Sesion10_Extraordinario.md), en Java.
+
 Mismo esquema que el examen: **Ejercicio 1 (5 puntos): matrices** y **Ejercicio 2 (5 puntos): POO**.
 Completa los simulacros [3](Simulacro_03_Python_Ordinario.md) y [4](Simulacro_04_Python_Extraordinario.md) con lo que quedaba de la [predicción para 26/27](../resumeOfContentAndFormulas/ipCollegeClass/Analisis_Examenes_IP.md):
 - Ejercicio 1: **tabla de decisión** (Laplace, Wald, optimista y Hurwicz, de la sesión 06), que nunca ha caído, y **columna de suma mayor** (la de filas cayó en el extraordinario 25/26).

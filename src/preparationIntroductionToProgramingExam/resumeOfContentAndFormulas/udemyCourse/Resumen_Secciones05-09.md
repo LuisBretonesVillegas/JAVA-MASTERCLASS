@@ -17,7 +17,7 @@ que sirven para el examen de IP.
 | `DecimalComparator` | comparar decimales hasta 3 cifras | `(int)(a * 1000) == (int)(b * 1000)` |
 | `EqualSumChecker` | operadores de comparación | `a + b == c` |
 | `TeenNumberChecker` | métodos auxiliares (`isTeen`) | `13 <= n && n <= 19` |
-| `AreaCalculator` | **sobrecarga de métodos** | círculo `π·r²`; rectángulo `x·y` |
+| `AreaCalculator` | **sobrecarga de métodos** | círculo `π × r²`; rectángulo `x × y` |
 | `MinutesToYearsDaysCalculator` | división entera en cascada | `horas = min/60`, `días = horas/24`, `años = días/365`, `díasRestantes = días - años*365` (en tu código `remainingHours` no se usa y su fórmula `hour - day/24` está mal: sería `hour - day*24`) |
 | `IntEqualityPrinter` | validar parámetros negativos | — |
 | `PlayingCat` | rangos de temperatura según el verano | `25..35` (o `25..45` si es verano) |

@@ -78,3 +78,16 @@ for (int i = 4; i < t.length; i += 3) {             // avanzar de 3 en 3
 return a;
 ```
 **Truco:** **dibujar los índices** del array resultante (`t[0]=ALBUM, t[1]=título…`) antes de programar.
+
+## Versión 26/27: con `LocalDateTime` y campos vacíos (Sesión 10)
+```java
+String[] c = linea.split(";", -1);      // conserva los campos vacíos del final
+"a;b;".split(";").length                // 2: el último se pierde
+"a;b;".split(";", -1).length            // 3
+```
+```java
+DateTimeFormatter F = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");   // MM = mes, mm = minutos
+LocalDateTime f = LocalDateTime.parse("12/02/2027 10:30", F);            // DateTimeParseException si no encaja
+String texto = f.format(F);
+```
+Las tres excepciones que hay que capturar y relanzar como `ParseException`: `DateTimeParseException`, `NumberFormatException` e `IllegalArgumentException`. Si van en el mismo `try`, la segunda antes que la tercera. El parser completo está en la [Sesión 10](../practicas/Sesion10.md).

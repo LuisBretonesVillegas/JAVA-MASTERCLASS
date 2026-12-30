@@ -13,6 +13,18 @@ fracciones[0].getDenominador();  c[1][0].conjugado();
 ```
 Clases de ejemplo del tema: `Fraccion` (`sumar`, `restar`, `multiplicar`, `dividir`, `simplificar` con el MCD, `compareTo` por valor decimal) y `Complejo` (`sumar`, `conjugado`).
 
+## Array incompleto (visto en clase el 17 de diciembre)
+Un array de capacidad fija que se llena poco a poco, con un `contador` de posiciones ocupadas. Ejemplo de clase: `SesionPresencial` con `Persona[] asistentes`.
+
+| Operación | Cómo |
+|---|---|
+| añadir | si `contador < v.length`: `v[contador] = x; contador++;` |
+| buscar | `for` hasta `contador`; posición o `-1` |
+| eliminar | encontrar `i`; `for (int j = i; j < contador - 1; j++) v[j] = v[j + 1];` y `contador--` |
+| recorrer, ordenar | siempre hasta `contador`, nunca hasta `v.length` |
+
+Con objetos, conviene además poner `v[contador - 1] = null` antes de restar (el ejemplo de clase no lo hace; la [Sesión 10](../practicas/Sesion10.md) sí lo pide).
+
 ## Operaciones avanzadas
 - Media de un subarray `a[inf..sup]`, lanzando `RuntimeException` si los índices no son válidos (`inf < 0 || sup >= a.length || inf > sup`).
 - Barajar una matriz: intercambiar cada `m[i][j]` con una posición aleatoria.
@@ -26,7 +38,7 @@ public static boolean esSimetrica(int[][] m) {
     return simetrica;
 }
 ```
-- Producto de matrices: `C[i][j] = Σk A[i][k]·B[k][j]`, lanzando excepción si las dimensiones no encajan.
+- Producto de matrices: `C[i][j] = Σk A[i][k] × B[k][j]`, lanzando excepción si las dimensiones no encajan.
 
 ## Ordenación
 Interna (arrays en memoria) o externa (ficheros). Directos `O(n²)`: burbuja, inserción, selección. Avanzados `O(n log n)`: quicksort, mergesort.

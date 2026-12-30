@@ -2,7 +2,7 @@
 
 Complementa:
 - `../resumeOfContentAndFormulas/udemyCourse/Resumen_Secciones05-09.md`
-- `../resumeOfContentAndFormulas/ipCollegeClass/teoria/` y `practicas/` (teoría de los temas 01-05 y prácticas de las sesiones 01-08 de IP2027)
+- `../resumeOfContentAndFormulas/ipCollegeClass/teoria/` y `practicas/` (teoría de los temas 01-06 y prácticas de las sesiones 01-10 de IP2027)
 - `../resumeOfContentAndFormulas/ipCollegeClass/Analisis_Examenes_IP.md`
 - `../resumeOfContentAndFormulas/ipCollegeClass/contenidosPOOExamen/` (temas de POO del examen y dónde se ven en IP2027)
 - `Seleccion_Ejercicios_Libro_Java.md` (ejercicios del libro de Liang)
@@ -18,11 +18,14 @@ Complementa:
 | 4 | Clase modelo + `toString`/`equals`/`compareTo` | `practicas/Sesion08.md` (citas v1-v3), `practicas/Sesion09.md` (validación y ordenación de citas), `contenidosPOOExamen/01-02`, libro caps. 9, 11 y 13 |
 | 5 | Parser con `split` + excepción propia + contenedor + inserción | `contenidosPOOExamen/03-06`, libro cap. 12 |
 | 6 | Exámenes cronometrados (2 h) en papel, del más antiguo al más reciente | `../practiceExams/` |
-| 7 | Rehacer la práctica de la **sesión 10 de IP2027** cuando salga | la más parecida al examen |
+| 7 | Rehacer la práctica de la **sesión 10 de IP2027** en papel | `practicas/Sesion10.md` y el Simulacro 6: lo más parecido al examen |
 
 ## 2. Errores típicos que restan puntos
 - Inicializar el máximo o el mínimo a `0` en vez de a `v[0]` (te pasa en `section09/MinimumElement`).
 - Recorrer hasta `array.length` en un array con contador (huecos `null` → `NullPointerException`).
+- Cambiar un `int contador` dentro de un método y esperar que cambie en `main`: se pasa por valor, hay que devolverlo.
+- Poner `catch (IllegalArgumentException)` antes que `catch (NumberFormatException)`: no compila.
+- Dejar el `try-catch` fuera del bucle al cargar datos: la primera línea mala para todo.
 - Comparar `String` con `==`.
 - Olvidar `break` en un `switch` clásico.
 - Hacer `nextInt()` seguido de `nextLine()` sin vaciar el buffer.
@@ -42,13 +45,18 @@ String: length, charAt, equals, equalsIgnoreCase, compareTo, split, trim, substr
         indexOf, contains, startsWith, toUpperCase, String.format, String.valueOf
 StringBuilder: append, reverse, toString, insert, deleteCharAt
 LocalDate.parse, LocalDate.now(), Period.between(a,b).getYears()
+LocalDateTime.of(2027, 2, 12, 10, 30), LocalDateTime.parse(texto, formato), isBefore, isAfter, plusMinutes, minusMinutes
+DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"), fecha.format(formato)
 System.out.printf("%d %5.2f %-10s %n")
 array.clone(), System.arraycopy(src, 0, dst, 0, n)
 ```
 
 ## 4. Simulacros
-Hay dos simulacros completos con formato de examen, salida esperada, solución (plegada) y criterios de corrección,
-todos probados en Java:
+Simulacros completos con formato de examen, salida esperada, solución (plegada) y criterios de corrección, probados.
+Empieza por el 6 y el 7, que salen de la Sesión 10:
 
+- [Simulacro 6: ordinario en Java](../practiceExams/Simulacro_06_Java_Sesion10_Ordinario.md): `CodigosApp` (array incompleto) + citas médicas con `Agenda` y `CitaParser`. **El más parecido a la predicción.**
+- [Simulacro 7: extraordinario en Java](../practiceExams/Simulacro_07_Java_Sesion10_Extraordinario.md): simétrica y producto de matrices + citas con herencia y polimorfismo.
 - [Simulacro 1: convocatoria ordinaria](../practiceExams/Simulacro_01_Ordinario.md): `BuscadorApp` (validar orden, eliminar duplicados, búsqueda binaria) + biblioteca (`Libro`, `Comparable` doble, parser con `FormatoLibroException`, inserción).
 - [Simulacro 2: convocatoria extraordinaria](../practiceExams/Simulacro_02_Extraordinario.md): `TemperaturasApp` (matriz de reales, medias por columna, rachas) + liga de fútbol (`Comparable` triple, parser con `ResultadoInvalidoException`, burbuja).
+- Simulacros [3](../practiceExams/Simulacro_03_Python_Ordinario.md), [4](../practiceExams/Simulacro_04_Python_Extraordinario.md) y [5](../practiceExams/Simulacro_05_Python_TablaDecision.md), en Python: basta con el ejercicio 1, porque la POO en Python no entra.

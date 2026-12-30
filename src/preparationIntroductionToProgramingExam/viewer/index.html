@@ -204,9 +204,9 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 const PREP = "preparationIntroductionToProgramingExam/";
 const AREAS = [
   {id:"teoria",    name:"Teoría",           desc:"Un resumen por cada tema de teoría de IP2027 (temas 01-06)."},
-  {id:"practicas", name:"Prácticas",        desc:"Un resumen por cada sesión de prácticas de IP2027 (sesiones 01-09), con firmas, fórmulas y patrones."},
+  {id:"practicas", name:"Prácticas",        desc:"Un resumen por cada sesión de prácticas de IP2027 (sesiones 01-10), con firmas, fórmulas y patrones."},
   {id:"examen",    name:"Examen",           desc:"El patrón de los exámenes de IP y las fichas de POO que caen, con dónde se ven en clase."},
-  {id:"simulacros",name:"Simulacros",       desc:"Dos exámenes completos de práctica con el formato de la UAL, salida esperada y solución plegada."},
+  {id:"simulacros",name:"Simulacros",       desc:"Exámenes completos de práctica con el formato de la UAL, salida esperada y solución plegada. Empieza por el 6."},
   {id:"udemy",     name:"Extra Udemy",    desc:"Apoyo: resumen y ejercicios del curso Java Masterclass (secciones 05 a 09), filtrables por tipo."},
   {id:"liang",     name:"Extra Liang",    desc:"Apoyo: ejercicios resueltos del libro de Liang, por capítulo y filtrables por prioridad y dificultad."},
   {id:"notas",     name:"Notas",            desc:"Ejercicios recomendados del libro de Liang, plan de estudio, errores típicos y simulacro."},
@@ -352,13 +352,14 @@ function renderHome(){
   const steps = [
     [find(/Analisis_Examenes/), "Qué cae siempre, cómo se reparten los 10 puntos y la predicción para 26/27."],
     [find(/teoria\/Tema05/), "Teoría de clases y objetos, herencia, interfaces y excepciones."],
-    [find(/practicas\/Sesion08/), "Citas médicas: clase, Comparable, composición y herencia. Lo más parecido al ejercicio 2."],
+    [find(/practicas\/Sesion10/), "Agenda con array incompleto, polimorfismo y parser de citas. Lo más parecido al ejercicio 2."],
+    [find(/Simulacro_06/), "La Sesión 10 convertida en examen ordinario. 2 horas."],
+    [find(/practicas\/Sesion08/), "Citas médicas: clase, Comparable, composición y herencia, la base de la Sesión 10."],
     [find(/practicas\/Sesion03/), "Bucles y el esqueleto de menú que sale en todos los exámenes."],
     [find(/contenidosPOOExamen\/README/), "Las seis fichas de POO, en orden de estudio."],
     [find(/Seleccion_Ejercicios/), "Los ejercicios del libro que más se parecen al examen."],
-    [find(/Contenidos_Extra/), "Plan por fases, errores típicos y un simulacro de 2 horas."],
-    [find(/Simulacro_01/), "Examen completo de práctica: arrays + biblioteca. 2 horas."],
-    [find(/Simulacro_02/), "Examen completo de práctica: matrices + liga de fútbol. 2 horas."],
+    [find(/Contenidos_Extra/), "Plan por fases, errores típicos y la lista de simulacros."],
+    [find(/Simulacro_07/), "Matrices y citas con herencia, como un extraordinario. 2 horas."],
   ].filter(s=>s[0]);
   const sims = inArea("simulacros");
   app.innerHTML = `<div class="page">
@@ -367,7 +368,7 @@ function renderHome(){
       <h1>Apuntes IP</h1>
       <p class="sub">Teoría y prácticas de IP, con ejercicios extra de apoyo</p>
       <p>${window.EMBEDDED ? `Mis apuntes para el examen de IP: análisis de exámenes, resúmenes, fichas de POO, ejercicios y simulacros. Actualizado el ${new Date(window.EMBEDDED.built).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}.` : "Todo lo que escribo en el IDE, organizado por secciones. Se actualiza solo cada vez que guardo un archivo."}</p>
-      <div class="btns">${sims.map((d,i)=>`<a class="btn ${i?"ghost":"solid"}" href="#/${d.key}">${esc(d.title.replace(/:.*/,""))} →</a>`).join("")}</div>
+      <div class="btns">${sims.filter(d=>/Simulacro_0[67]/.test(d.key)).map((d,i)=>`<a class="btn ${i?"ghost":"solid"}" href="#/${d.key}">${esc(d.title.replace(/:.*/,""))} →</a>`).join("")}<a class="btn ghost" href="#s/simulacros">Todos los simulacros →</a></div>
     </div>
     <div class="block"><div class="eyebrow">Inicio // Por dónde empezar</div>
       <div class="steps">${steps.map(([d,why])=>`<a href="#/${d.key}"><div><b>${esc(d.title)}</b><small>${why}</small></div><span class="go">Leer →</span></a>`).join("")}</div>
